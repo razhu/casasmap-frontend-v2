@@ -45,6 +45,10 @@ export const useAuthStore = create<AuthState>()(
         if (typeof window !== "undefined") {
           localStorage.removeItem("auth-storage");
           sessionStorage.removeItem("auth-storage");
+          // Clear the persisted Apollo cache so the next user (or a logged-out
+          // session on a shared device) can't read the previous user's private
+          // data (conversations, favorites, profile) from localStorage.
+          localStorage.removeItem("apollo-cache");
         }
       },
       setHasHydrated: (state) => {

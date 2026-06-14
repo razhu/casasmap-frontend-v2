@@ -7,11 +7,15 @@ const httpLink = createHttpLink({
 });
 
 const authLink = setContext((_, { headers }) => {
-  // Get token from zustand persist storage
+  // Get token from zustand persist storage.
+  // rememberMe=true persists to localStorage; rememberMe=false uses sessionStorage,
+  // so we must check BOTH or non-remembered sessions send no auth header.
   let token = null;
   if (typeof window !== "undefined") {
     try {
-      const authStorage = localStorage.getItem("auth-storage");
+      const authStorage =
+        localStorage.getItem("auth-storage") ??
+        sessionStorage.getItem("auth-storage");
       if (authStorage) {
         const authData = JSON.parse(authStorage);
         token = authData?.state?.token;
@@ -75,8 +79,10 @@ const cache = new InMemoryCache({
           },
         },
         // Search results cache (2 minutes)
+        // Field signature is searchProperties(input: SearchPropertiesInput!),
+        // so the cache must key on "input" (query/filters are nested inside it).
         searchProperties: {
-          keyArgs: ["query", "filters"],
+          keyArgs: ["input"],
           merge(existing, incoming) {
             return incoming;
           },
