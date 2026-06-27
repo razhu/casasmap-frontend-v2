@@ -205,7 +205,10 @@ export default function PropertySlugPage() {
 
         {/* Image Gallery */}
         <div className="relative">
-          <PropertyImageGallery images={property.media || []} title={title} />
+          <PropertyImageGallery
+            images={(property.media || []).filter((m: any) => m.type === "IMAGE")}
+            title={title}
+          />
           {(property.priority === "HIGHEST" ||
             property.priority === "HIGH") && (
             <Badge className="absolute top-4 right-4 bg-yellow-500 z-10">
@@ -213,6 +216,45 @@ export default function PropertySlugPage() {
             </Badge>
           )}
         </div>
+
+        {/* Video Section */}
+        {(property.media || []).some((m: any) => m.type === "VIDEO") && (
+          <div className="mt-4 space-y-3">
+            <h3 className="text-lg font-semibold">
+              {locale === "es" ? "Videos" : "Videos"}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(property.media || [])
+                .filter((m: any) => m.type === "VIDEO")
+                .map((m: any) => {
+                  let embedUrl = m.url;
+                  if (m.source === "youtube") {
+                    const match = m.url.match(/(?:v=|youtu\.be\/)([^&?/]+)/);
+                    if (match) embedUrl = `https://www.youtube.com/embed/${match[1]}`;
+                  } else if (m.source === "vimeo") {
+                    const match = m.url.match(/vimeo\.com\/(\d+)/);
+                    if (match) embedUrl = `https://player.vimeo.com/video/${match[1]}`;
+                  }
+                  return (
+                    <div key={m.id} className="aspect-video rounded-lg overflow-hidden bg-gray-100">
+                      {m.source === "tiktok" ? (
+                        <a href={m.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center h-full text-sm text-primary underline">
+                          {locale === "es" ? "Ver en TikTok" : "Watch on TikTok"}
+                        </a>
+                      ) : (
+                        <iframe
+                          src={embedUrl}
+                          className="w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Content */}

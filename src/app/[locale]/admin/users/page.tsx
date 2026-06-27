@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { useAdminUsersQuery } from "@/lib/graphql/generated";
+import { useAdminUsersQuery, useDeactivateUserMutation } from "@/lib/graphql/generated";
+import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -46,8 +47,11 @@ export default function AdminUsersPage() {
   const params = useParams();
   const locale = (params.locale as string) || "es";
 
-  const { data, loading } = useAdminUsersQuery();
+  const { data, loading, refetch } = useAdminUsersQuery();
   const users = data?.users || [];
+  const { toast } = useToast();
+  const [deactivateUser] = useDeactivateUserMutation();
+  const [processing, setProcessing] = useState<string | null>(null);
 
   const [viewDialog, setViewDialog] = useState<{
     open: boolean;
@@ -450,10 +454,25 @@ export default function AdminUsersPage() {
             </Button>
             <Button
               variant="destructive"
-              onClick={() => {
-                // TODO: Implement deactivate user mutation
-                console.log("Deactivate user:", deactivateDialog.user?.id);
-                setDeactivateDialog({ open: false, user: null });
+              disabled={processing === deactivateDialog.user?.id}
+              onClick={async () => {
+                const userId = deactivateDialog.user?.id;
+                setProcessing(userId);
+                try {
+                  const result = await deactivateUser({ variables: { id: userId } });
+                  const newStatus = result.data?.deactivateUser?.status;
+                  toast({
+                    title: newStatus === "ACTIVE"
+                      ? (locale === "es" ? "Usuario reactivado" : "User reactivated")
+                      : (locale === "es" ? "Usuario desactivado" : "User deactivated"),
+                  });
+                  setDeactivateDialog({ open: false, user: null });
+                  refetch();
+                } catch (err: any) {
+                  toast({ title: "Error", description: err?.message, variant: "destructive" });
+                } finally {
+                  setProcessing(null);
+                }
               }}
             >
               <Ban className="h-4 w-4 mr-2" />

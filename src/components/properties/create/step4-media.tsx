@@ -7,12 +7,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Form, FormLabel, FormDescription } from "@/components/ui/form";
 import { PropertyFormData } from "@/app/[locale]/properties/new/page";
-import { Upload, X, Image as ImageIcon, Loader2 } from "lucide-react";
+import { Upload, X, Image as ImageIcon, Loader2, Video, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CldUploadWidget } from "next-cloudinary";
+import { Input } from "@/components/ui/input";
 
 const step4Schema = z.object({
   images: z.array(z.string()).optional(),
+  videoUrls: z.array(z.string()).optional(),
 });
 
 type Step4FormData = z.infer<typeof step4Schema>;
@@ -28,12 +30,17 @@ export function PropertyFormStep4({ data, onNext, onBack, locale }: Props) {
   const [uploadedUrls, setUploadedUrls] = useState<string[]>(
     (data.images as string[]) || []
   );
+  const [videoUrls, setVideoUrls] = useState<string[]>(
+    (data.videoUrls as string[]) || []
+  );
+  const [videoInput, setVideoInput] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
   const form = useForm<Step4FormData>({
     resolver: zodResolver(step4Schema),
     defaultValues: {
       images: (data.images as string[]) || [],
+      videoUrls: (data.videoUrls as string[]) || [],
     },
   });
 
@@ -41,8 +48,27 @@ export function PropertyFormStep4({ data, onNext, onBack, locale }: Props) {
     setUploadedUrls((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const addVideo = () => {
+    const url = videoInput.trim();
+    if (!url) return;
+    if (!/youtube\.com|youtu\.be|vimeo\.com|tiktok\.com/.test(url)) return;
+    setVideoUrls((prev) => [...prev, url]);
+    setVideoInput("");
+  };
+
+  const removeVideo = (index: number) => {
+    setVideoUrls((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const getVideoLabel = (url: string) => {
+    if (/youtube\.com|youtu\.be/.test(url)) return "YouTube";
+    if (/vimeo\.com/.test(url)) return "Vimeo";
+    if (/tiktok\.com/.test(url)) return "TikTok";
+    return "Video";
+  };
+
   const onSubmit = () => {
-    onNext({ images: uploadedUrls as any });
+    onNext({ images: uploadedUrls as any, videoUrls: videoUrls as any });
   };
 
   return (
@@ -174,6 +200,43 @@ export function PropertyFormStep4({ data, onNext, onBack, locale }: Props) {
             </div>
           </div>
         )}
+
+        {/* Video URLs */}
+        <div className="space-y-3">
+          <FormLabel>
+            {locale === "es" ? "Videos (opcional)" : "Videos (optional)"}
+          </FormLabel>
+          <p className="text-sm text-muted-foreground">
+            {locale === "es"
+              ? "Pega un link de YouTube, Vimeo o TikTok"
+              : "Paste a YouTube, Vimeo, or TikTok link"}
+          </p>
+          <div className="flex gap-2">
+            <Input
+              value={videoInput}
+              onChange={(e) => setVideoInput(e.target.value)}
+              placeholder="https://youtube.com/watch?v=..."
+              onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addVideo())}
+            />
+            <Button type="button" variant="outline" onClick={addVideo}>
+              <Plus className="h-4 w-4" />
+            </Button>
+          </div>
+          {videoUrls.length > 0 && (
+            <div className="space-y-2">
+              {videoUrls.map((url, index) => (
+                <div key={index} className="flex items-center gap-2 p-2 border rounded-lg">
+                  <Video className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <span className="text-xs font-medium text-muted-foreground w-16 shrink-0">{getVideoLabel(url)}</span>
+                  <span className="text-sm truncate flex-1">{url}</span>
+                  <button type="button" onClick={() => removeVideo(index)}>
+                    <X className="h-4 w-4 text-muted-foreground hover:text-destructive" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Navigation Buttons */}
         <div className="flex justify-between pt-4">

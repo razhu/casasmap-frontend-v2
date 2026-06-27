@@ -46,6 +46,7 @@ export interface PropertyFormData {
 
   // Step 4: Media (handled separately)
   images?: File[];
+  videoUrls?: string[];
 
   // Step 5: Features
   furnished?: boolean;
@@ -152,7 +153,8 @@ export default function CreatePropertyPage() {
         security: completeData.security || false,
         storage: completeData.storage || false,
         petsAllowed: completeData.petsAllowed || false,
-        images: completeData.images || [], // Include uploaded images
+        images: completeData.images || [],
+        videoUrls: completeData.videoUrls || [],
       };
 
       const { data } = await createProperty({

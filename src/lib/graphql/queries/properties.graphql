@@ -27,6 +27,7 @@ query Properties($page: Int, $limit: Int) {
         id
         url
         type
+        source
         order
       }
     }
@@ -142,6 +143,7 @@ query SearchProperties(
         id
         url
         type
+        source
         order
       }
     }
@@ -217,6 +219,7 @@ query MyProperties($page: Int, $limit: Int) {
         id
         url
         type
+        source
         order
       }
       city {

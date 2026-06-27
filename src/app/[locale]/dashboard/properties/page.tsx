@@ -20,9 +20,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { useMyPropertiesQuery } from "@/lib/graphql/generated";
+import { useMyPropertiesQuery, useDeletePropertyMutation } from "@/lib/graphql/generated";
 import { ProtectedRoute } from "@/components/auth/protected-route";
+import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 
 export default function DashboardPropertiesPage() {
@@ -33,11 +42,30 @@ export default function DashboardPropertiesPage() {
   const tCommon = useTranslations("common");
   const [page, setPage] = useState(1);
   const limit = 10;
+  const { toast } = useToast();
+  const [deleteDialog, setDeleteDialog] = useState<{ open: boolean; id: string; title: string }>({ open: false, id: "", title: "" });
+  const [deleting, setDeleting] = useState(false);
 
-  const { data, loading, error } = useMyPropertiesQuery({
+  const { data, loading, error, refetch } = useMyPropertiesQuery({
     variables: { page, limit },
     fetchPolicy: "network-only",
   });
+
+  const [deleteProperty] = useDeletePropertyMutation();
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    try {
+      await deleteProperty({ variables: { id: deleteDialog.id } });
+      toast({ title: locale === "es" ? "Propiedad eliminada" : "Property deleted" });
+      setDeleteDialog({ open: false, id: "", title: "" });
+      refetch();
+    } catch (err: any) {
+      toast({ title: locale === "es" ? "Error" : "Error", description: err?.message, variant: "destructive" });
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const getLocalePath = (path: string) => {
     return locale === "es" ? path : `/${locale}${path}`;
@@ -272,6 +300,13 @@ export default function DashboardPropertiesPage() {
                                     <Edit className="h-4 w-4" />
                                   </Link>
                                 </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => setDeleteDialog({ open: true, id: property.id, title: property.title })}
+                                >
+                                  <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
                               </div>
                             </TableCell>
                           </TableRow>
@@ -309,6 +344,26 @@ export default function DashboardPropertiesPage() {
           </Card>
         </div>
       </div>
+      <Dialog open={deleteDialog.open} onOpenChange={(open) => setDeleteDialog({ ...deleteDialog, open })}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{locale === "es" ? "Eliminar propiedad" : "Delete property"}</DialogTitle>
+            <DialogDescription>{deleteDialog.title}</DialogDescription>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            {locale === "es" ? "Esta acción no se puede deshacer." : "This action cannot be undone."}
+          </p>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteDialog({ open: false, id: "", title: "" })}>
+              {locale === "es" ? "Cancelar" : "Cancel"}
+            </Button>
+            <Button variant="destructive" onClick={handleDelete} disabled={deleting}>
+              <Trash2 className="h-4 w-4 mr-2" />
+              {locale === "es" ? "Eliminar" : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </ProtectedRoute>
   );
 }

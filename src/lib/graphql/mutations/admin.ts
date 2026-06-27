@@ -73,3 +73,12 @@ export const DELETE_SETTING = gql`
     }
   }
 `;
+
+export const DEACTIVATE_USER = gql`
+  mutation DeactivateUser($id: String!) {
+    deactivateUser(id: $id) {
+      id
+      status
+    }
+  }
+`;
