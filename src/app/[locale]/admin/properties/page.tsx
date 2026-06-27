@@ -62,7 +62,7 @@ export default function AdminPropertiesPage() {
   const [selectedProperties, setSelectedProperties] = useState<string[]>([]);
   const [bulkProcessing, setBulkProcessing] = useState(false);
 
-  const properties = data?.properties?.data || [];
+  const properties = data?.adminProperties?.data || [];
   const pending = properties.filter((p) => p.status === "PENDING");
   const active = properties.filter((p) => p.status === "ACTIVE");
   const rejected = properties.filter((p) => p.status === "REJECTED");

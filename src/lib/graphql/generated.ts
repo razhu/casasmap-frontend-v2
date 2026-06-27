@@ -440,7 +440,7 @@ export type Media = {
   description?: Maybe<Scalars['String']['output']>;
   id: Scalars['String']['output'];
   order: Scalars['Float']['output'];
-  propertyId: Scalars['String']['output'];
+  propertyId?: Maybe<Scalars['String']['output']>;
   thumbnailUrl?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
   type: MediaType;
@@ -485,6 +485,7 @@ export type MessageReport = {
 
 export enum MessageStatus {
   Delivered = 'DELIVERED',
+  Failed = 'FAILED',
   Read = 'READ',
   Sent = 'SENT'
 }
@@ -1152,7 +1153,7 @@ export type Property = {
   deletedAt?: Maybe<Scalars['DateTime']['output']>;
   deletedBy?: Maybe<Scalars['String']['output']>;
   description: Scalars['String']['output'];
-  descriptionEn: Scalars['String']['output'];
+  descriptionEn?: Maybe<Scalars['String']['output']>;
   displayMap: Scalars['Boolean']['output'];
   displayPrice: Scalars['Boolean']['output'];
   displayProperty: Scalars['Boolean']['output'];
@@ -1181,7 +1182,7 @@ export type Property = {
   renovationYear?: Maybe<Scalars['Int']['output']>;
   security?: Maybe<Scalars['Boolean']['output']>;
   slug: Scalars['String']['output'];
-  slugEn: Scalars['String']['output'];
+  slugEn?: Maybe<Scalars['String']['output']>;
   sponsorshipEnd?: Maybe<Scalars['DateTime']['output']>;
   sponsorshipStart?: Maybe<Scalars['DateTime']['output']>;
   sponsorshipTier: Scalars['String']['output'];
@@ -1191,7 +1192,7 @@ export type Property = {
   stories?: Maybe<Scalars['Int']['output']>;
   terrace?: Maybe<Scalars['Boolean']['output']>;
   title: Scalars['String']['output'];
-  titleEn: Scalars['String']['output'];
+  titleEn?: Maybe<Scalars['String']['output']>;
   totalArea?: Maybe<Scalars['Float']['output']>;
   updatedAt: Scalars['DateTime']['output'];
   user?: Maybe<User>;
@@ -1305,6 +1306,7 @@ export type PropertyViewHistory = {
 
 export type Query = {
   __typename?: 'Query';
+  adminProperties: PropertyResult;
   agencies: Array<Agency>;
   agency: Agency;
   /** Get all payments (admin only) */
@@ -1378,6 +1380,12 @@ export type Query = {
   /** Validate email verification token */
   validateVerificationToken: Scalars['Boolean']['output'];
   zones: Array<Zone>;
+};
+
+
+export type QueryAdminPropertiesArgs = {
+  limit?: Scalars['Int']['input'];
+  page?: Scalars['Int']['input'];
 };
 
 
@@ -2104,7 +2112,7 @@ export type UpdatePropertyMutationVariables = Exact<{
 }>;
 
 
-export type UpdatePropertyMutation = { __typename?: 'Mutation', updateProperty: { __typename?: 'Property', id: string, title: string, titleEn: string, description: string, descriptionEn: string, priceUS?: number | null, priceBS?: number | null, address: string, latitude?: number | null, longitude?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, yearBuilt?: number | null, propertyTypeId: number, dealTypeId: number, cityId: number, stateId: number, countryId: number, zoneId: number, furnished?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, storage?: boolean | null, security?: boolean | null, petsAllowed?: boolean | null, phoneNumber?: string | null } };
+export type UpdatePropertyMutation = { __typename?: 'Mutation', updateProperty: { __typename?: 'Property', id: string, title: string, titleEn?: string | null, description: string, descriptionEn?: string | null, priceUS?: number | null, priceBS?: number | null, address: string, latitude?: number | null, longitude?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, yearBuilt?: number | null, propertyTypeId: number, dealTypeId: number, cityId: number, stateId: number, countryId: number, zoneId: number, furnished?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, storage?: boolean | null, security?: boolean | null, petsAllowed?: boolean | null, phoneNumber?: string | null } };
 
 export type CreateSavedSearchMutationVariables = Exact<{
   input: CreateSavedSearchInput;
@@ -2158,7 +2166,7 @@ export type AdminUsersQuery = { __typename?: 'Query', users: Array<{ __typename?
 export type AdminPropertiesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type AdminPropertiesQuery = { __typename?: 'Query', properties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, status: string, priceUS?: number | null, createdAt: any, user?: { __typename?: 'User', id: string, email: string, profile?: { __typename?: 'Profile', firstName?: string | null, lastName?: string | null } | null } | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number } } };
+export type AdminPropertiesQuery = { __typename?: 'Query', adminProperties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, status: string, priceUS?: number | null, createdAt: any, user?: { __typename?: 'User', id: string, email: string, profile?: { __typename?: 'Profile', firstName?: string | null, lastName?: string | null } | null } | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number } } };
 
 export type AdminPaymentsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -2302,7 +2310,7 @@ export type ComparePropertiesQueryVariables = Exact<{
 }>;
 
 
-export type ComparePropertiesQuery = { __typename?: 'Query', compareProperties: { __typename?: 'PropertyComparisonResult', properties: Array<{ __typename?: 'Property', id: string, title: string, titleEn: string, slug: string, slugEn: string, priceUS?: number | null, priceBS?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, yearBuilt?: number | null, furnished?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, security?: boolean | null, storage?: boolean | null, address: string, propertyTypeId: number, dealTypeId: number, latitude?: number | null, longitude?: number | null }>, matrix: { __typename?: 'ComparisonMatrix', features: Array<{ __typename?: 'ComparisonFeature', name: string, values: Array<string> }> } } };
+export type ComparePropertiesQuery = { __typename?: 'Query', compareProperties: { __typename?: 'PropertyComparisonResult', properties: Array<{ __typename?: 'Property', id: string, title: string, titleEn?: string | null, slug: string, slugEn?: string | null, priceUS?: number | null, priceBS?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, yearBuilt?: number | null, furnished?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, security?: boolean | null, storage?: boolean | null, address: string, propertyTypeId: number, dealTypeId: number, latitude?: number | null, longitude?: number | null }>, matrix: { __typename?: 'ComparisonMatrix', features: Array<{ __typename?: 'ComparisonFeature', name: string, values: Array<string> }> } } };
 
 export type MyComparisonsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -2312,7 +2320,7 @@ export type MyComparisonsQuery = { __typename?: 'Query', myComparisons: Array<{ 
 export type MyFavoritesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type MyFavoritesQuery = { __typename?: 'Query', myFavorites: Array<{ __typename?: 'Favorite', id: string, propertyId: string, priceAlertEnabled: boolean, lastPrice?: number | null, notes?: string | null, createdAt: any, property?: { __typename?: 'Property', id: string, title: string, titleEn: string, slug: string, slugEn: string, description: string, priceUS?: number | null, priceBS?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, status: string, priority: string, address: string, latitude?: number | null, longitude?: number | null, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, createdAt: any } | null }> };
+export type MyFavoritesQuery = { __typename?: 'Query', myFavorites: Array<{ __typename?: 'Favorite', id: string, propertyId: string, priceAlertEnabled: boolean, lastPrice?: number | null, notes?: string | null, createdAt: any, property?: { __typename?: 'Property', id: string, title: string, titleEn?: string | null, slug: string, slugEn?: string | null, description: string, priceUS?: number | null, priceBS?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, status: string, priority: string, address: string, latitude?: number | null, longitude?: number | null, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, createdAt: any } | null }> };
 
 export type IsFavoritedQueryVariables = Exact<{
   propertyId: Scalars['String']['input'];
@@ -2409,14 +2417,14 @@ export type PropertiesQueryVariables = Exact<{
 }>;
 
 
-export type PropertiesQuery = { __typename?: 'Query', properties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, slug: string, slugEn: string, description: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, createdAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, userId: string, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number, totalPages: number } } };
+export type PropertiesQuery = { __typename?: 'Query', properties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, slug: string, slugEn?: string | null, description: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, createdAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, userId: string, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number, totalPages: number } } };
 
 export type PropertyQueryVariables = Exact<{
   id: Scalars['String']['input'];
 }>;
 
 
-export type PropertyQuery = { __typename?: 'Query', property: { __typename?: 'Property', id: string, title: string, titleEn: string, slug: string, slugEn: string, description: string, descriptionEn: string, priceUS?: number | null, priceBS?: number | null, phoneNumber?: string | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, yearBuilt?: number | null, furnished?: boolean | null, petsAllowed?: boolean | null, maintenanceFee?: number | null, propertyTax?: number | null, availableFrom?: any | null, virtualTourUrl?: string | null, floorPlanUrl?: string | null, condition?: string | null, stories?: number | null, elevators?: number | null, heating?: string | null, cooling?: string | null, security?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, storage?: boolean | null, createdAt: any, updatedAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, stateId: number, countryId: number, userId: string, agencyId?: string | null, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null, user?: { __typename?: 'User', id: string, email: string, profile?: { __typename?: 'Profile', firstName?: string | null, lastName?: string | null } | null } | null } };
+export type PropertyQuery = { __typename?: 'Query', property: { __typename?: 'Property', id: string, title: string, titleEn?: string | null, slug: string, slugEn?: string | null, description: string, descriptionEn?: string | null, priceUS?: number | null, priceBS?: number | null, phoneNumber?: string | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, yearBuilt?: number | null, furnished?: boolean | null, petsAllowed?: boolean | null, maintenanceFee?: number | null, propertyTax?: number | null, availableFrom?: any | null, virtualTourUrl?: string | null, floorPlanUrl?: string | null, condition?: string | null, stories?: number | null, elevators?: number | null, heating?: string | null, cooling?: string | null, security?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, storage?: boolean | null, createdAt: any, updatedAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, stateId: number, countryId: number, userId: string, agencyId?: string | null, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null, user?: { __typename?: 'User', id: string, email: string, profile?: { __typename?: 'Profile', firstName?: string | null, lastName?: string | null } | null } | null } };
 
 export type SearchPropertiesQueryVariables = Exact<{
   query?: InputMaybe<Scalars['String']['input']>;
@@ -2426,14 +2434,14 @@ export type SearchPropertiesQueryVariables = Exact<{
 }>;
 
 
-export type SearchPropertiesQuery = { __typename?: 'Query', searchProperties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, slug: string, slugEn: string, description: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, createdAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, userId: string, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number, totalPages: number } } };
+export type SearchPropertiesQuery = { __typename?: 'Query', searchProperties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, slug: string, slugEn?: string | null, description: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, createdAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, userId: string, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number, totalPages: number } } };
 
 export type CreatePropertyMutationVariables = Exact<{
   input: CreatePropertyInput;
 }>;
 
 
-export type CreatePropertyMutation = { __typename?: 'Mutation', createProperty: { __typename?: 'Property', id: string, title: string, titleEn: string, description: string, descriptionEn: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, latitude?: number | null, longitude?: number | null, status: string, yearBuilt?: number | null, furnished?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, security?: boolean | null, storage?: boolean | null, petsAllowed?: boolean | null, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, stateId: number, countryId: number, createdAt: any } };
+export type CreatePropertyMutation = { __typename?: 'Mutation', createProperty: { __typename?: 'Property', id: string, title: string, titleEn?: string | null, description: string, descriptionEn?: string | null, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, latitude?: number | null, longitude?: number | null, status: string, yearBuilt?: number | null, furnished?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, security?: boolean | null, storage?: boolean | null, petsAllowed?: boolean | null, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, stateId: number, countryId: number, createdAt: any } };
 
 export type MyPropertiesQueryVariables = Exact<{
   page?: InputMaybe<Scalars['Int']['input']>;
@@ -2441,7 +2449,7 @@ export type MyPropertiesQueryVariables = Exact<{
 }>;
 
 
-export type MyPropertiesQuery = { __typename?: 'Query', myProperties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, titleEn: string, description: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, createdAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null, city?: { __typename?: 'City', id: number, name: string } | null, propertyType?: { __typename?: 'PropertyType', id: number, name: string } | null, analytics?: { __typename?: 'PropertyAnalytics', id: string, views: number, clicks: number, favorites: number, inquiries: number, phoneClicks: number, emailClicks: number, whatsappClicks: number, shares: number, conversionRate: number } | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number, totalPages: number } } };
+export type MyPropertiesQuery = { __typename?: 'Query', myProperties: { __typename?: 'PropertyResult', data: Array<{ __typename?: 'Property', id: string, title: string, titleEn?: string | null, description: string, priceUS?: number | null, priceBS?: number | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, createdAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null, city?: { __typename?: 'City', id: number, name: string } | null, propertyType?: { __typename?: 'PropertyType', id: number, name: string } | null, analytics?: { __typename?: 'PropertyAnalytics', id: string, views: number, clicks: number, favorites: number, inquiries: number, phoneClicks: number, emailClicks: number, whatsappClicks: number, shares: number, conversionRate: number } | null }>, meta: { __typename?: 'PropertyMeta', total: number, page: number, limit: number, totalPages: number } } };
 
 export type PropertyBySlugQueryVariables = Exact<{
   slug: Scalars['String']['input'];
@@ -2449,7 +2457,7 @@ export type PropertyBySlugQueryVariables = Exact<{
 }>;
 
 
-export type PropertyBySlugQuery = { __typename?: 'Query', propertyBySlug: { __typename?: 'Property', id: string, title: string, titleEn: string, slug: string, slugEn: string, description: string, descriptionEn: string, priceUS?: number | null, priceBS?: number | null, phoneNumber?: string | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, yearBuilt?: number | null, furnished?: boolean | null, petsAllowed?: boolean | null, maintenanceFee?: number | null, propertyTax?: number | null, availableFrom?: any | null, virtualTourUrl?: string | null, floorPlanUrl?: string | null, condition?: string | null, stories?: number | null, elevators?: number | null, heating?: string | null, cooling?: string | null, security?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, storage?: boolean | null, createdAt: any, updatedAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, stateId: number, countryId: number, userId: string, agencyId?: string | null, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null, user?: { __typename?: 'User', id: string, email: string, profile?: { __typename?: 'Profile', firstName?: string | null, lastName?: string | null } | null } | null } };
+export type PropertyBySlugQuery = { __typename?: 'Query', propertyBySlug: { __typename?: 'Property', id: string, title: string, titleEn?: string | null, slug: string, slugEn?: string | null, description: string, descriptionEn?: string | null, priceUS?: number | null, priceBS?: number | null, phoneNumber?: string | null, address: string, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, coveredArea?: number | null, parkingSpaces?: number | null, latitude?: number | null, longitude?: number | null, status: string, priority: string, yearBuilt?: number | null, furnished?: boolean | null, petsAllowed?: boolean | null, maintenanceFee?: number | null, propertyTax?: number | null, availableFrom?: any | null, virtualTourUrl?: string | null, floorPlanUrl?: string | null, condition?: string | null, stories?: number | null, elevators?: number | null, heating?: string | null, cooling?: string | null, security?: boolean | null, pool?: boolean | null, balcony?: boolean | null, terrace?: boolean | null, storage?: boolean | null, createdAt: any, updatedAt: any, propertyTypeId: number, dealTypeId: number, cityId: number, zoneId: number, stateId: number, countryId: number, userId: string, agencyId?: string | null, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null, user?: { __typename?: 'User', id: string, email: string, profile?: { __typename?: 'Profile', firstName?: string | null, lastName?: string | null } | null } | null } };
 
 export type AutocompletePropertiesQueryVariables = Exact<{
   query: Scalars['String']['input'];
@@ -2457,7 +2465,7 @@ export type AutocompletePropertiesQueryVariables = Exact<{
 }>;
 
 
-export type AutocompletePropertiesQuery = { __typename?: 'Query', autocompleteProperties: Array<{ __typename?: 'Property', id: string, slug: string, slugEn: string, title: string, titleEn: string, priceUS?: number | null, priceBS?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, cityId: number, zoneId: number, propertyTypeId: number, dealTypeId: number, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null }> };
+export type AutocompletePropertiesQuery = { __typename?: 'Query', autocompleteProperties: Array<{ __typename?: 'Property', id: string, slug: string, slugEn?: string | null, title: string, titleEn?: string | null, priceUS?: number | null, priceBS?: number | null, bedrooms?: number | null, bathrooms?: number | null, totalArea?: number | null, cityId: number, zoneId: number, propertyTypeId: number, dealTypeId: number, media?: Array<{ __typename?: 'Media', id: string, url: string, type: MediaType, order: number }> | null }> };
 
 export type MarketAnalysisQueryVariables = Exact<{
   input: MarketAnalysisInput;
@@ -3190,7 +3198,7 @@ export type AdminUsersLazyQueryHookResult = ReturnType<typeof useAdminUsersLazyQ
 export type AdminUsersQueryResult = ApolloReactCommon.QueryResult<AdminUsersQuery, AdminUsersQueryVariables>;
 export const AdminPropertiesDocument = gql`
     query AdminProperties {
-  properties(page: 1, limit: 1000) {
+  adminProperties(page: 1, limit: 500) {
     data {
       id
       title
