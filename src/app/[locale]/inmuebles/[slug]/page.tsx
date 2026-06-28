@@ -80,14 +80,27 @@ export default function PropertySlugPage() {
         variables: { propertyId: data.propertyBySlug.id },
       });
 
-      if (result.data?.generatePropertyFlyer) {
-        window.open(result.data.generatePropertyFlyer, "_blank");
+      const flyerUrl = result.data?.generatePropertyFlyer;
+      const gqlError = (result as any).errors?.[0]?.message;
+
+      if (flyerUrl) {
+        window.open(flyerUrl, "_blank");
         toast({
           title: locale === "es" ? "Volante generado" : "Flyer generated",
           description:
             locale === "es"
               ? "El volante PDF se ha generado exitosamente"
               : "PDF flyer generated successfully",
+        });
+      } else {
+        toast({
+          title: locale === "es" ? "Error" : "Error",
+          description:
+            gqlError ||
+            (locale === "es"
+              ? "No se pudo generar el volante"
+              : "Could not generate flyer"),
+          variant: "destructive",
         });
       }
     } catch (err: any) {

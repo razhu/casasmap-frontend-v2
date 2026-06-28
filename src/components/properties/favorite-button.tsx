@@ -15,7 +15,7 @@ import {
   useAddFavoriteMutation,
   useRemoveFavoriteMutation,
 } from "@/lib/graphql/generated";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 interface FavoriteButtonProps {
@@ -32,6 +32,7 @@ export function FavoriteButton({
   className,
 }: FavoriteButtonProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { token, _hasHydrated } = useAuthStore();
   const [isFavorited, setIsFavorited] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -58,7 +59,7 @@ export function FavoriteButton({
     // Redirect to login if not authenticated
     if (!token || !_hasHydrated) {
       const loginPath = locale === "es" ? "/login" : `/${locale}/login`;
-      router.push(loginPath);
+      router.push(`${loginPath}?returnUrl=${encodeURIComponent(pathname)}`);
       return;
     }
 
