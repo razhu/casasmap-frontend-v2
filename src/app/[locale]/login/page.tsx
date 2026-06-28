@@ -1,27 +1,31 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter, useParams, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/store/auth";
 
 export default function LoginRedirectPage() {
   const router = useRouter();
   const params = useParams();
+  const searchParams = useSearchParams();
   const locale = params.locale as string;
   const { isAuthenticated } = useAuthStore();
 
   useEffect(() => {
-    // If already authenticated, redirect to home
+    const returnUrl = searchParams.get("returnUrl");
+    // If already authenticated, redirect to returnUrl or home
     if (isAuthenticated) {
-      const homePath = locale === "es" ? "/" : `/${locale}`;
-      router.replace(homePath);
+      const dest = returnUrl || (locale === "es" ? "/" : `/${locale}`);
+      router.replace(dest);
     } else {
-      // Redirect to home with modal trigger
-      const homePath =
-        locale === "es" ? "/?auth=login" : `/${locale}?auth=login`;
+      // Redirect to home with modal trigger, preserving returnUrl
+      const base = locale === "es" ? "/?auth=login" : `/${locale}?auth=login`;
+      const homePath = returnUrl
+        ? `${base}&returnUrl=${encodeURIComponent(returnUrl)}`
+        : base;
       router.replace(homePath);
     }
-  }, [isAuthenticated, router, locale]);
+  }, [isAuthenticated, router, locale, searchParams]);
 
   // Show loading state while redirecting
   return (

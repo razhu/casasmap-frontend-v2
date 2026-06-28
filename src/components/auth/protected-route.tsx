@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter, useParams, usePathname } from "next/navigation";
 import { useAuthStore } from "@/store/auth";
 import { Loader2 } from "lucide-react";
 
@@ -12,6 +12,7 @@ interface ProtectedRouteProps {
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const router = useRouter();
   const params = useParams();
+  const pathname = usePathname();
   const locale = params.locale as string;
   const { isAuthenticated, _hasHydrated } = useAuthStore();
   const [isChecking, setIsChecking] = useState(true);
@@ -21,11 +22,11 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     if (_hasHydrated) {
       setIsChecking(false);
       if (!isAuthenticated) {
-        const redirectPath = locale === "es" ? "/login" : `/${locale}/login`;
-        router.push(redirectPath);
+        const loginPath = locale === "es" ? "/login" : `/${locale}/login`;
+        router.push(`${loginPath}?returnUrl=${encodeURIComponent(pathname)}`);
       }
     }
-  }, [isAuthenticated, _hasHydrated, router, locale]);
+  }, [isAuthenticated, _hasHydrated, router, locale, pathname]);
 
   if (isChecking || !_hasHydrated) {
     return (

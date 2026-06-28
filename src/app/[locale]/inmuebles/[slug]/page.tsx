@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
@@ -18,7 +18,7 @@ import {
   ArrowLeft,
   Share2,
   Heart,
-  Download,
+  FileDown,
 } from "lucide-react";
 import {
   usePropertyBySlugQuery,
@@ -50,6 +50,7 @@ mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || "";
 export default function PropertySlugPage() {
   const params = useParams();
   const router = useRouter();
+  const pathname = usePathname();
   const locale = (params.locale as string) || "es";
   const slug = params.slug as string;
   const t = useTranslations("properties");
@@ -67,6 +68,12 @@ export default function PropertySlugPage() {
 
   const handleDownloadFlyer = async () => {
     if (!data?.propertyBySlug) return;
+
+    if (!user) {
+      const loginPath = locale === "es" ? "/login" : `/${locale}/login`;
+      router.push(`${loginPath}?returnUrl=${encodeURIComponent(pathname)}`);
+      return;
+    }
 
     try {
       const result = await generateFlyer({
@@ -256,7 +263,7 @@ export default function PropertySlugPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Title and Price */}
@@ -464,7 +471,10 @@ export default function PropertySlugPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 {property.phoneNumber && (
-                  <Button className="w-full" size="lg">
+                  <Button
+                    className="w-full bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 dark:bg-green-950 dark:hover:bg-green-900 dark:text-green-300 dark:border-green-800"
+                    size="lg"
+                  >
                     <Phone className="h-4 w-4 mr-2" />
                     {locale === "es" ? "Llamar" : "Call"}
                   </Button>
@@ -481,42 +491,37 @@ export default function PropertySlugPage() {
                   variant="outline"
                   size="lg"
                 />
+                <Button
+                  className="w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 dark:bg-red-950 dark:hover:bg-red-900 dark:text-red-300 dark:border-red-800"
+                  size="lg"
+                  onClick={handleDownloadFlyer}
+                  disabled={generatingFlyer}
+                >
+                  <FileDown className="h-4 w-4 mr-2" />
+                  {locale === "es" ? "Descargar Volante PDF" : "Download PDF Flyer"}
+                </Button>
                 {isOwner && (
-                  <>
+                  <div className="flex gap-2">
                     <Button
-                      variant="outline"
-                      className="w-full"
+                      variant="default"
+                      className="flex-1"
                       size="lg"
-                      onClick={handleDownloadFlyer}
-                      disabled={generatingFlyer}
+                      onClick={() =>
+                        router.push(
+                          `/${
+                            locale === "es" ? "" : locale + "/"
+                          }properties/${property.id}/edit`
+                        )
+                      }
                     >
-                      <Download className="h-4 w-4 mr-2" />
-                      {locale === "es"
-                        ? "Descargar Volante PDF"
-                        : "Download PDF Flyer"}
+                      {locale === "es" ? "Editar" : "Edit"}
                     </Button>
-                    <div className="flex gap-2">
-                      <Button
-                        variant="default"
-                        className="flex-1"
-                        size="lg"
-                        onClick={() =>
-                          router.push(
-                            `/${
-                              locale === "es" ? "" : locale + "/"
-                            }properties/${property.id}/edit`
-                          )
-                        }
-                      >
-                        {locale === "es" ? "Editar" : "Edit"}
-                      </Button>
-                      <DeletePropertyDialog
-                        propertyId={property.id}
-                        propertyTitle={property.title}
-                        locale={locale}
-                      />
-                    </div>
-                  </>
+                    <DeletePropertyDialog
+                      propertyId={property.id}
+                      propertyTitle={property.title}
+                      locale={locale}
+                    />
+                  </div>
                 )}
                 <Separator />
                 <div className="flex gap-2">
@@ -526,8 +531,12 @@ export default function PropertySlugPage() {
                     variant="default"
                     className="flex-1"
                   />
-                  <Button variant="outline" className="flex-1">
-                    <Share2 className="h-4 w-4" />
+                  <Button
+                    variant="outline"
+                    className="flex-1"
+                  >
+                    <Share2 className="h-4 w-4 mr-2" />
+                    {locale === "es" ? "Compartir" : "Share"}
                   </Button>
                 </div>
               </CardContent>

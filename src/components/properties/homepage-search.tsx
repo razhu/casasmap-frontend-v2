@@ -49,9 +49,9 @@ export function HomepageSearch() {
   return (
     <div className="w-full max-w-4xl mx-auto">
       {/* Main Search Container */}
-      <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-2xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden">
+      <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-2xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50">
         {/* Buy/Rent Tabs - Integrated into search box */}
-        <div className="flex border-b border-gray-200 dark:border-gray-700">
+        <div className="flex border-b border-gray-200 dark:border-gray-700 overflow-hidden rounded-t-2xl">
           <button
             onClick={() => setDealTypeId("1")}
             className={cn(

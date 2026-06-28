@@ -72,12 +72,14 @@ interface AuthModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultMode?: "login" | "register";
+  returnUrl?: string;
 }
 
 export function AuthModal({
   open,
   onOpenChange,
   defaultMode = "login",
+  returnUrl,
 }: AuthModalProps) {
   const router = useRouter();
   const params = useParams();
@@ -183,7 +185,11 @@ export function AuthModal({
         });
 
         onOpenChange(false);
-        router.refresh();
+        if (returnUrl) {
+          router.push(returnUrl);
+        } else {
+          router.refresh();
+        }
       }
     } catch (error: any) {
       toast({
@@ -291,7 +297,11 @@ export function AuthModal({
         });
 
         onOpenChange(false);
-        router.refresh();
+        if (returnUrl) {
+          router.push(returnUrl);
+        } else {
+          router.refresh();
+        }
       }
     } catch (error: any) {
       toast({
@@ -344,7 +354,11 @@ export function AuthModal({
         });
 
         onOpenChange(false);
-        router.refresh();
+        if (returnUrl) {
+          router.push(returnUrl);
+        } else {
+          router.refresh();
+        }
       }
     } catch (error: any) {
       toast({

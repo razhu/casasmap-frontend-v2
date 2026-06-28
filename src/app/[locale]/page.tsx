@@ -34,6 +34,8 @@ export default function HomePage() {
     "login",
   );
 
+  const authReturnUrl = searchParams.get("returnUrl") || undefined;
+
   useEffect(() => {
     const authParam = searchParams.get("auth");
     if (authParam === "login" || authParam === "register") {
@@ -216,6 +218,7 @@ export default function HomePage() {
         open={authModalOpen}
         onOpenChange={setAuthModalOpen}
         defaultMode={authModalMode}
+        returnUrl={authReturnUrl}
       />
     </div>
   );
