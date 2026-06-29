@@ -15,6 +15,7 @@ import {
   Bookmark,
   BarChart3,
   Crown,
+  CreditCard,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -245,6 +246,17 @@ export function Navbar() {
                         {locale === "es"
                           ? "Consultas Recibidas"
                           : "Received Inquiries"}
+                      </span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={getLocalePath("/dashboard/billing")}
+                      className="cursor-pointer"
+                    >
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      <span>
+                        {locale === "es" ? "Suscripción" : "Subscription"}
                       </span>
                     </Link>
                   </DropdownMenuItem>

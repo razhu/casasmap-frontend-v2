@@ -37,3 +37,12 @@ mutation CancelPayment($paymentId: String!) {
     status
   }
 }
+
+mutation UploadReceipt($input: UploadReceiptInput!) {
+  uploadReceipt(input: $input) {
+    id
+    status
+    receiptUrl
+    updatedAt
+  }
+}

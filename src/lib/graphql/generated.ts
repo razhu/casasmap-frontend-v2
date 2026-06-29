@@ -2427,6 +2427,13 @@ export type CancelPaymentMutationVariables = Exact<{
 
 export type CancelPaymentMutation = { __typename?: 'Mutation', cancelPayment: { __typename?: 'Payment', id: string, status: PaymentStatus } };
 
+export type UploadReceiptMutationVariables = Exact<{
+  input: UploadReceiptInput;
+}>;
+
+
+export type UploadReceiptMutation = { __typename?: 'Mutation', uploadReceipt: { __typename?: 'Payment', id: string, status: PaymentStatus, receiptUrl?: string | null, updatedAt: any } };
+
 export type PropertiesQueryVariables = Exact<{
   page?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -4423,6 +4430,24 @@ export function useCancelPaymentMutation(baseOptions?: ApolloReactHooks.Mutation
 export type CancelPaymentMutationHookResult = ReturnType<typeof useCancelPaymentMutation>;
 export type CancelPaymentMutationResult = ApolloReactCommon.MutationResult<CancelPaymentMutation>;
 export type CancelPaymentMutationOptions = ApolloReactCommon.BaseMutationOptions<CancelPaymentMutation, CancelPaymentMutationVariables>;
+export const UploadReceiptDocument = gql`
+    mutation UploadReceipt($input: UploadReceiptInput!) {
+  uploadReceipt(input: $input) {
+    id
+    status
+    receiptUrl
+    updatedAt
+  }
+}
+    `;
+export type UploadReceiptMutationFn = ApolloReactCommon.MutationFunction<UploadReceiptMutation, UploadReceiptMutationVariables>;
+export function useUploadReceiptMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UploadReceiptMutation, UploadReceiptMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<UploadReceiptMutation, UploadReceiptMutationVariables>(UploadReceiptDocument, options);
+      }
+export type UploadReceiptMutationHookResult = ReturnType<typeof useUploadReceiptMutation>;
+export type UploadReceiptMutationResult = ApolloReactCommon.MutationResult<UploadReceiptMutation>;
+export type UploadReceiptMutationOptions = ApolloReactCommon.BaseMutationOptions<UploadReceiptMutation, UploadReceiptMutationVariables>;
 export const PropertiesDocument = gql`
     query Properties($page: Int, $limit: Int) {
   properties(page: $page, limit: $limit) {
