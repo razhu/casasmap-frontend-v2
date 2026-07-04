@@ -26,11 +26,15 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { PasswordInput } from "@/components/ui/password-input";
+import { PasswordStrengthIndicator } from "@/components/auth/password-strength-indicator";
+import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import {
   useMeQuery,
   useUpdateProfileMutation,
   useUpdateUsernameMutation,
+  useChangePasswordMutation,
 } from "@/lib/graphql/generated";
 import { useAuthStore } from "@/store/auth";
 import { ProtectedRoute } from "@/components/auth/protected-route";
@@ -54,6 +58,28 @@ const profileSchema = z.object({
 
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
+const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Required"),
+    newPassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
+      .regex(/[a-z]/, "Must contain at least one lowercase letter")
+      .regex(/[0-9]/, "Must contain at least one number"),
+    confirmPassword: z.string(),
+  })
+  .refine((d) => d.newPassword !== d.currentPassword, {
+    message: "New password must be different from the current one",
+    path: ["newPassword"],
+  })
+  .refine((d) => d.newPassword === d.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
+
+type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;
+
 export default function EditProfilePage() {
   const router = useRouter();
   const params = useParams();
@@ -62,9 +88,28 @@ export default function EditProfilePage() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
+  const [isPasswordLoading, setIsPasswordLoading] = useState(false);
+
   const { data, loading } = useMeQuery();
   const [updateProfile] = useUpdateProfileMutation();
   const [updateUsername] = useUpdateUsernameMutation();
+  const [changePassword] = useChangePasswordMutation();
+
+  const passwordForm = useForm<ChangePasswordFormValues>({
+    resolver: zodResolver(changePasswordSchema),
+    defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
+    mode: "onChange",
+  });
+
+  const newPasswordValue = passwordForm.watch("newPassword");
+  const confirmPasswordValue = passwordForm.watch("confirmPassword");
+
+  // Re-trigger confirmPassword validation whenever newPassword changes
+  useEffect(() => {
+    if (confirmPasswordValue) {
+      void passwordForm.trigger("confirmPassword");
+    }
+  }, [newPasswordValue, confirmPasswordValue, passwordForm]);
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
@@ -139,6 +184,55 @@ export default function EditProfilePage() {
       });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const onPasswordSubmit = async (data: ChangePasswordFormValues) => {
+    setIsPasswordLoading(true);
+    try {
+      const result = await changePassword({
+        variables: {
+          currentPassword: data.currentPassword,
+          newPassword: data.newPassword,
+        },
+      });
+
+      const gqlError = result.error?.message || "";
+      if (gqlError) {
+        const friendlyMessage = gqlError.includes("Current password is incorrect")
+          ? locale === "es"
+            ? "La contraseña actual es incorrecta."
+            : "Current password is incorrect."
+          : locale === "es"
+          ? "Error al cambiar la contraseña."
+          : "Failed to change password.";
+        toast({
+          title: "Error",
+          description: friendlyMessage,
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: locale === "es" ? "Contraseña actualizada" : "Password updated",
+        description:
+          locale === "es"
+            ? "Tu contraseña ha sido cambiada exitosamente."
+            : "Your password has been changed successfully.",
+      });
+      passwordForm.reset();
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description:
+          locale === "es"
+            ? "Error de conexión. Intenta de nuevo."
+            : "Connection error. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsPasswordLoading(false);
     }
   };
 
@@ -302,6 +396,120 @@ export default function EditProfilePage() {
                       {t("cancel")}
                     </Button>
                   </div>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
+          {/* Change Password */}
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="text-xl">
+                {locale === "es" ? "Cambiar contraseña" : "Change password"}
+              </CardTitle>
+              <CardDescription>
+                {locale === "es"
+                  ? "Ingresa tu contraseña actual y elige una nueva."
+                  : "Enter your current password and choose a new one."}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...passwordForm}>
+                <form
+                  onSubmit={passwordForm.handleSubmit(onPasswordSubmit)}
+                  className="space-y-4"
+                >
+                  <FormField
+                    control={passwordForm.control}
+                    name="currentPassword"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          {locale === "es"
+                            ? "Contraseña actual"
+                            : "Current password"}
+                        </FormLabel>
+                        <FormControl>
+                          <PasswordInput
+                            placeholder="••••••••"
+                            {...field}
+                            disabled={isPasswordLoading}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Separator />
+                  <FormField
+                    control={passwordForm.control}
+                    name="newPassword"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          {locale === "es"
+                            ? "Nueva contraseña"
+                            : "New password"}
+                        </FormLabel>
+                        <FormControl>
+                          <PasswordInput
+                            placeholder="••••••••"
+                            {...field}
+                            disabled={isPasswordLoading}
+                          />
+                        </FormControl>
+                        <PasswordStrengthIndicator
+                          password={newPasswordValue}
+                          locale={locale}
+                        />
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={passwordForm.control}
+                    name="confirmPassword"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          {locale === "es"
+                            ? "Confirmar nueva contraseña"
+                            : "Confirm new password"}
+                        </FormLabel>
+                        <FormControl>
+                          <PasswordInput
+                            placeholder="••••••••"
+                            {...field}
+                            disabled={isPasswordLoading}
+                          />
+                        </FormControl>
+                        {confirmPasswordValue && newPasswordValue === confirmPasswordValue && (
+                          <p className="text-sm text-green-600 flex items-center gap-1">
+                            <span>✓</span>
+                            {locale === "es" ? "Las contraseñas coinciden" : "Passwords match"}
+                          </p>
+                        )}
+                        {confirmPasswordValue && newPasswordValue !== confirmPasswordValue && (
+                          <p className="text-sm text-red-600 flex items-center gap-1">
+                            <span>✗</span>
+                            {locale === "es" ? "Las contraseñas no coinciden" : "Passwords don't match"}
+                          </p>
+                        )}
+                      </FormItem>
+                    )}
+                  />
+                  <Button
+                    type="submit"
+                    disabled={
+                      isPasswordLoading || !passwordForm.formState.isValid
+                    }
+                  >
+                    {isPasswordLoading && (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    )}
+                    {locale === "es"
+                      ? "Actualizar contraseña"
+                      : "Update password"}
+                  </Button>
                 </form>
               </Form>
             </CardContent>

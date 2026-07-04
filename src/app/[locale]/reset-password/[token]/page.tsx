@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useMutation } from "@apollo/client/react";
@@ -96,28 +96,6 @@ export default function ResetPasswordPage() {
   const getLocalePath = (path: string) => {
     return locale === "es" ? path : `/${locale}${path}`;
   };
-
-  // Validate token on page load
-  useEffect(() => {
-    const validateToken = async () => {
-      try {
-        // Try to reset with a dummy password to check if token is valid
-        // We'll catch the error if token is invalid
-        // This is a workaround since we don't have a separate validate endpoint
-        setIsValidating(true);
-
-        // For now, we'll assume token is valid and let the form submission handle validation
-        // A better approach would be to add a validateResetToken query to the backend
-        setTokenValid(true);
-        setIsValidating(false);
-      } catch (error) {
-        setTokenValid(false);
-        setIsValidating(false);
-      }
-    };
-
-    validateToken();
-  }, [token]);
 
   const onSubmit = async (data: ResetPasswordFormValues) => {
     setIsLoading(true);
