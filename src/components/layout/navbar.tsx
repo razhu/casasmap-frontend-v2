@@ -16,6 +16,8 @@ import {
   BarChart3,
   Crown,
   CreditCard,
+  Tag,
+  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -65,6 +67,18 @@ export function Navbar() {
       href: "/properties",
       icon: Search,
       label: t("properties"),
+      requiresAuth: false,
+    },
+    {
+      href: "/pricing",
+      icon: Tag,
+      label: locale === "es" ? "Precios" : "Pricing",
+      requiresAuth: false,
+    },
+    {
+      href: "/forum",
+      icon: MessageCircle,
+      label: locale === "es" ? "Foro" : "Forum",
       requiresAuth: false,
     },
     {
@@ -414,6 +428,15 @@ export function Navbar() {
                             {locale === "es"
                               ? "Consultas Recibidas"
                               : "Received Inquiries"}
+                          </Button>
+                        </Link>
+                        <Link
+                          href={getLocalePath("/dashboard/billing")}
+                          onClick={() => setOpen(false)}
+                        >
+                          <Button variant="outline" className="w-full mb-2">
+                            <CreditCard className="mr-2 h-4 w-4" />
+                            {locale === "es" ? "Suscripción" : "Subscription"}
                           </Button>
                         </Link>
                         <Button

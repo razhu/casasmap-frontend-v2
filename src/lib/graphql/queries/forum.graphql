@@ -1,0 +1,101 @@
+query ForumCategories {
+  forumCategories {
+    id
+    name
+    description
+    order
+    status
+    topics {
+      id
+      title
+      status
+      isPinned
+      isLocked
+      viewCount
+      createdAt
+      author {
+        id
+        email
+        profile {
+          firstName
+          lastName
+          pictureUrl
+        }
+      }
+      replies {
+        id
+      }
+    }
+  }
+}
+
+query ForumTopics($categoryId: String!) {
+  forumTopics(categoryId: $categoryId) {
+    id
+    title
+    content
+    status
+    isPinned
+    isLocked
+    viewCount
+    categoryId
+    authorId
+    createdAt
+    updatedAt
+    author {
+      id
+      email
+      profile {
+        firstName
+        lastName
+        pictureUrl
+      }
+    }
+    replies {
+      id
+    }
+  }
+}
+
+query ForumTopic($id: String!) {
+  forumTopic(id: $id) {
+    id
+    title
+    content
+    status
+    isPinned
+    isLocked
+    viewCount
+    categoryId
+    authorId
+    createdAt
+    updatedAt
+    author {
+      id
+      email
+      profile {
+        firstName
+        lastName
+        pictureUrl
+      }
+    }
+    replies {
+      id
+      content
+      status
+      topicId
+      authorId
+      createdAt
+      updatedAt
+      author {
+        id
+        email
+        profile {
+          firstName
+          lastName
+          pictureUrl
+        }
+      }
+    }
+  }
+}
