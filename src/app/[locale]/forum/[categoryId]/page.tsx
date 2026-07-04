@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@apollo/client/react";
 import { gql } from "@apollo/client";
 import { useParams, useRouter } from "next/navigation";
@@ -109,6 +109,14 @@ export default function ForumCategoryPage() {
 
   const category = catsData?.forumCategories?.find((c) => c.id === categoryId);
 
+  // Redirect to forum home if the categoryId doesn't resolve to a real category
+  useEffect(() => {
+    if (catsData && !category) {
+      const forumPath = locale === "es" ? "/forum" : `/${locale}/forum`;
+      router.replace(forumPath);
+    }
+  }, [catsData, category, locale, router]);
+
   const [createTopic, { loading: creating }] = useMutation(CREATE_TOPIC, {
     onCompleted: (data) => {
       toast.success(
@@ -128,8 +136,14 @@ export default function ForumCategoryPage() {
     },
   });
 
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
   const handleCreateTopic = () => {
     if (!title.trim() || !content.trim()) return;
+    if (!UUID_RE.test(categoryId)) {
+      toast.error(locale === "es" ? "Categoría inválida" : "Invalid category");
+      return;
+    }
     void createTopic({
       variables: {
         createForumTopicInput: { title: title.trim(), content: content.trim(), categoryId },

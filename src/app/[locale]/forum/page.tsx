@@ -1,6 +1,7 @@
 "use client";
 
-import { useQuery } from "@apollo/client/react";
+import { useState } from "react";
+import { useQuery, useMutation } from "@apollo/client/react";
 import { gql } from "@apollo/client";
 import { useParams, useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/auth";
@@ -14,9 +15,19 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MessageCircle, Pin, Lock, Users, TrendingUp } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { MessageCircle, Pin, Lock, Users, TrendingUp, FolderPlus } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { es, enUS } from "date-fns/locale";
+import { toast } from "sonner";
 import type { ForumCategory } from "@/lib/graphql/generated";
 
 const FORUM_CATEGORIES = gql`
@@ -56,8 +67,35 @@ export default function ForumPage() {
   const locale = params.locale as string;
   const { isAuthenticated } = useAuthStore();
 
-  const { data, loading } = useQuery<{ forumCategories: ForumCategory[] }>(
+  const [catDialogOpen, setCatDialogOpen] = useState(false);
+  const [catName, setCatName] = useState("");
+  const [catDesc, setCatDesc] = useState("");
+
+  const { data, loading, refetch } = useQuery<{ forumCategories: ForumCategory[] }>(
     FORUM_CATEGORIES
+  );
+
+  const [createCategory, { loading: creatingCat }] = useMutation(
+    gql`
+      mutation CreateForumCategory($createForumCategoryInput: CreateForumCategoryInput!) {
+        createForumCategory(createForumCategoryInput: $createForumCategoryInput) {
+          id
+          name
+        }
+      }
+    `,
+    {
+      onCompleted: () => {
+        toast.success(locale === "es" ? "Categoría creada" : "Category created");
+        setCatDialogOpen(false);
+        setCatName("");
+        setCatDesc("");
+        void refetch();
+      },
+      onError: () => {
+        toast.error(locale === "es" ? "Error al crear categoría" : "Failed to create category");
+      },
+    }
   );
 
   const getLocalePath = (path: string) =>
@@ -83,10 +121,54 @@ export default function ForumPage() {
           </p>
         </div>
         {isAuthenticated && (
-          <Button onClick={() => router.push(getLocalePath("/forum/new-topic"))}>
-            <MessageCircle className="h-4 w-4 mr-2" />
-            {locale === "es" ? "Nuevo tema" : "New topic"}
-          </Button>
+          <Dialog open={catDialogOpen} onOpenChange={setCatDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm">
+                <FolderPlus className="h-4 w-4 mr-2" />
+                {locale === "es" ? "Nueva categoría" : "New category"}
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle>
+                  {locale === "es" ? "Crear categoría" : "Create category"}
+                </DialogTitle>
+              </DialogHeader>
+              <div className="space-y-3 mt-2">
+                <Input
+                  placeholder={locale === "es" ? "Nombre de la categoría" : "Category name"}
+                  value={catName}
+                  onChange={(e) => setCatName(e.target.value)}
+                />
+                <Textarea
+                  placeholder={locale === "es" ? "Descripción (opcional)" : "Description (optional)"}
+                  rows={3}
+                  value={catDesc}
+                  onChange={(e) => setCatDesc(e.target.value)}
+                />
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" onClick={() => setCatDialogOpen(false)}>
+                    {locale === "es" ? "Cancelar" : "Cancel"}
+                  </Button>
+                  <Button
+                    disabled={creatingCat || !catName.trim()}
+                    onClick={() =>
+                      void createCategory({
+                        variables: {
+                          createForumCategoryInput: {
+                            name: catName.trim(),
+                            description: catDesc.trim() || undefined,
+                          },
+                        },
+                      })
+                    }
+                  >
+                    {locale === "es" ? "Crear" : "Create"}
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
         )}
       </div>
 
