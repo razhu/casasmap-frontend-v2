@@ -6,11 +6,15 @@ import { PropertyAnalyticsDashboard } from "@/components/analytics/property-anal
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DashboardShell } from "@/components/layout/dashboard-shell";
 
 export default function PropertyAnalyticsPage() {
   const params = useParams();
   const router = useRouter();
   const propertyId = params.propertyId as string;
+  const locale = params.locale as string;
+  const es = locale === "es";
+  const getLocalePath = (path: string) => (es ? path : `/${locale}${path}`);
 
   const { data, loading } = usePropertyQuery({
     variables: { id: propertyId },
@@ -18,15 +22,17 @@ export default function PropertyAnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-4 w-96" />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-32" />
-          ))}
+      <DashboardShell>
+        <div className="space-y-6">
+          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-4 w-96" />
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[...Array(4)].map((_, i) => (
+              <Skeleton key={i} className="h-32" />
+            ))}
+          </div>
         </div>
-      </div>
+      </DashboardShell>
     );
   }
 
@@ -34,41 +40,45 @@ export default function PropertyAnalyticsPage() {
 
   if (!property) {
     return (
-      <div className="container mx-auto py-8">
+      <DashboardShell>
         <p className="text-center text-muted-foreground">
-          Propiedad no encontrada
+          {es ? "Propiedad no encontrada" : "Property not found"}
         </p>
-      </div>
+      </DashboardShell>
     );
   }
 
   return (
-    <div className="container mx-auto py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
+    <DashboardShell>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => router.push(getLocalePath("/dashboard/analytics"))}
+              className="mb-2"
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              {es ? "Volver a Estadísticas" : "Back to Analytics"}
+            </Button>
+            <h1 className="text-2xl font-bold">{property.title}</h1>
+            <p className="text-muted-foreground">{property.address}</p>
+          </div>
           <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => router.push("/dashboard/analytics")}
-            className="mb-2"
+            variant="outline"
+            onClick={() =>
+              router.push(getLocalePath(`/properties/${property.id}`))
+            }
           >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Volver a Estadísticas
+            {es ? "Ver Anuncio" : "View listing"}
           </Button>
-          <h1 className="text-3xl font-bold">{property.title}</h1>
-          <p className="text-muted-foreground">{property.address}</p>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => router.push(`/properties/${property.id}`)}
-        >
-          Ver Anuncio
-        </Button>
-      </div>
 
-      {/* Analytics Dashboard */}
-      <PropertyAnalyticsDashboard propertyId={propertyId} />
-    </div>
+        {/* Analytics Dashboard */}
+        <PropertyAnalyticsDashboard propertyId={propertyId} />
+      </div>
+    </DashboardShell>
   );
 }

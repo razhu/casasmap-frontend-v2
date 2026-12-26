@@ -16,10 +16,10 @@ import {
 //   variable: "--font-sans",
 // });
 
-export const fontSans = Poppins({
+export const fontSans = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
 });
 
 // export const fontSans = Montserrat({

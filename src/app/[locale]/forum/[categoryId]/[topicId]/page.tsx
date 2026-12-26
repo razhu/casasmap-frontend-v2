@@ -200,7 +200,7 @@ export default function ForumTopicPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8 max-w-3xl space-y-4">
+      <div className="container mx-auto px-4 py-6 max-w-3xl space-y-4">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-48 w-full rounded-xl" />
         {[1, 2].map((i) => (
@@ -212,7 +212,7 @@ export default function ForumTopicPage() {
 
   if (!topic) {
     return (
-      <div className="container mx-auto px-4 py-8 max-w-3xl text-center">
+      <div className="container mx-auto px-4 py-6 max-w-3xl text-center">
         <p className="text-muted-foreground">
           {locale === "es" ? "Tema no encontrado." : "Topic not found."}
         </p>
@@ -227,7 +227,7 @@ export default function ForumTopicPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-3xl">
+    <div className="container mx-auto px-4 py-6 max-w-3xl">
       {/* Back */}
       <Button
         variant="ghost"

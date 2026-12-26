@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ProtectedRoute } from "@/components/auth/protected-route";
+import { DashboardShell } from "@/components/layout/dashboard-shell";
 import {
   useCurrentSubscriptionQuery,
   useMyPaymentsQuery,
@@ -98,8 +98,8 @@ export default function BillingPage() {
   };
 
   return (
-    <ProtectedRoute>
-      <div className="container mx-auto py-8 px-4 max-w-3xl space-y-8">
+    <DashboardShell>
+      <div className="max-w-2xl space-y-8">
         <div>
           <h1 className="text-2xl font-bold">{locale === "es" ? "Suscripción y pagos" : "Subscription & billing"}</h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -243,6 +243,6 @@ export default function BillingPage() {
           </CardContent>
         </Card>
       </div>
-    </ProtectedRoute>
+    </DashboardShell>
   );
 }

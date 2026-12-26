@@ -101,7 +101,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={fontSans.className} suppressHydrationWarning>
+      <body className={`${fontSans.variable} font-sans flex flex-col min-h-screen`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -111,7 +111,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider messages={messages}>
             <ApolloWrapper>
               <Navbar />
-              <main className="min-h-screen pt-16">
+              <main className="flex-1 pt-16">
                 <Breadcrumbs />
                 {children}
               </main>

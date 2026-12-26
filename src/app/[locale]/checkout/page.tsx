@@ -104,7 +104,7 @@ export default function CheckoutPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 py-12 px-4">
+      <div className="min-h-screen py-12 px-4">
         <div className="container mx-auto max-w-lg">
           <Button
             variant="ghost"

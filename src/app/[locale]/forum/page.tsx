@@ -107,14 +107,14 @@ export default function ForumPage() {
     data?.forumCategories?.filter((c) => c.status === "ACTIVE") ?? [];
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="container mx-auto px-4 py-6 max-w-4xl">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-2xl font-bold">
             {locale === "es" ? "Foro de la Comunidad" : "Community Forum"}
           </h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             {locale === "es"
               ? "Discute, consulta y comparte sobre bienes raíces en Bolivia"
               : "Discuss, ask and share about real estate in Bolivia"}
@@ -173,7 +173,7 @@ export default function ForumPage() {
       </div>
 
       {/* Stats bar */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-3 gap-3 mb-6">
         {[
           {
             icon: MessageCircle,
@@ -288,27 +288,22 @@ export default function ForumPage() {
 
                   {latestTopic && (
                     <CardContent className="pt-0">
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground border-t pt-3">
-                        <span className="font-medium text-foreground truncate max-w-xs">
-                          {latestTopic.isPinned && (
-                            <Pin className="h-3 w-3 inline mr-1 text-primary" />
-                          )}
-                          {latestTopic.isLocked && (
-                            <Lock className="h-3 w-3 inline mr-1 text-muted-foreground" />
-                          )}
-                          {locale === "es" ? "Último: " : "Latest: "}
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground border-t border-border pt-3">
+                        <span className="text-muted-foreground shrink-0">
+                          {locale === "es" ? "Último:" : "Latest:"}
                         </span>
-                        <span>
+                        {latestTopic.isPinned && <Pin className="h-3 w-3 text-primary shrink-0" />}
+                        {latestTopic.isLocked && <Lock className="h-3 w-3 shrink-0" />}
+                        <span className="truncate">
                           {formatDistanceToNow(new Date(latestTopic.createdAt), {
                             addSuffix: true,
                             locale: dateLocale,
                           })}
                         </span>
                         {latestTopic.author?.profile?.firstName && (
-                          <Badge variant="secondary" className="text-xs">
-                            {latestTopic.author.profile.firstName}{" "}
-                            {latestTopic.author.profile.lastName}
-                          </Badge>
+                          <span className="shrink-0 font-medium text-foreground">
+                            {latestTopic.author.profile.firstName}
+                          </span>
                         )}
                       </div>
                     </CardContent>

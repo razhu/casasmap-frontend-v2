@@ -17,8 +17,9 @@ export function Breadcrumbs() {
   const cleanPath =
     pathname?.replace(`/${locale}`, "").replace(/^\//, "") || "";
 
-  if (!cleanPath || cleanPath === "") {
-    return null; // Don't show breadcrumbs on home page
+  // No breadcrumbs on map-based full-screen pages
+  if (!cleanPath || cleanPath === "" || cleanPath === "properties") {
+    return null;
   }
 
   const segments = cleanPath.split("/").filter(Boolean);

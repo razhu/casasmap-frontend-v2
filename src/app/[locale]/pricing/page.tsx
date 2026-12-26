@@ -1,30 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Check } from "lucide-react";
+import { Check, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { useAuthStore } from "@/store/auth";
 import { useToast } from "@/hooks/use-toast";
 import { useStartFreeTrialMutation, useCurrentSubscriptionQuery } from "@/lib/graphql/generated";
 import { Loader2 } from "lucide-react";
-import { useState } from "react";
 
-const PLANS = [
+const ALL_PLANS = [
   {
     key: "FREE",
     nameEs: "Gratis",
     nameEn: "Free",
     price: 0,
-    currency: "BOB",
     descriptionEs: "Para empezar",
     descriptionEn: "To get started",
     features: [
       { es: "Hasta 3 propiedades", en: "Up to 3 properties" },
       { es: "10 favoritos", en: "10 favorites" },
       { es: "3 búsquedas guardadas", en: "3 saved searches" },
-      { es: "Mensajes de texto", en: "Text messages" },
+      { es: "Mensajes básicos", en: "Basic messaging" },
     ],
   },
   {
@@ -32,7 +31,6 @@ const PLANS = [
     nameEs: "Básico",
     nameEn: "Basic",
     price: 100,
-    currency: "BOB",
     descriptionEs: "Para particulares",
     descriptionEn: "For individuals",
     features: [
@@ -48,9 +46,8 @@ const PLANS = [
     nameEs: "Premium",
     nameEn: "Premium",
     price: 200,
-    currency: "BOB",
-    descriptionEs: "Para agentes",
-    descriptionEn: "For agents",
+    descriptionEs: "Para agentes inmobiliarios",
+    descriptionEn: "For real estate agents",
     popular: true,
     features: [
       { es: "Hasta 50 propiedades", en: "Up to 50 properties" },
@@ -66,7 +63,6 @@ const PLANS = [
     nameEs: "Premium Plus",
     nameEn: "Premium Plus",
     price: 350,
-    currency: "BOB",
     descriptionEs: "Para inmobiliarias",
     descriptionEn: "For agencies",
     features: [
@@ -86,7 +82,6 @@ export default function PricingPage() {
   const locale = (params.locale as string) || "es";
   const { user } = useAuthStore();
   const { toast } = useToast();
-
   const [trialLoading, setTrialLoading] = useState(false);
 
   const { data: subData } = useCurrentSubscriptionQuery({ skip: !user });
@@ -102,27 +97,25 @@ export default function PricingPage() {
       return;
     }
     setTrialLoading(true);
-    try {
-      await startFreeTrial({ variables: { durationDays: 30 } });
-      toast({
-        title: locale === "es" ? "¡Prueba iniciada!" : "Trial started!",
-        description: locale === "es"
-          ? "Tienes 30 días de Premium gratis."
-          : "You have 30 days of Premium for free.",
-      });
-      router.push(getLocalePath("/dashboard/billing"));
-    } catch (err: any) {
+    const result = await startFreeTrial({ variables: { durationDays: 30 } });
+    setTrialLoading(false);
+    if (result.error) {
       toast({
         title: "Error",
-        description: err?.message || (locale === "es" ? "No se pudo iniciar la prueba." : "Could not start trial."),
+        description: result.error.message || (locale === "es" ? "No se pudo iniciar la prueba." : "Could not start trial."),
         variant: "destructive",
       });
-    } finally {
-      setTrialLoading(false);
+      return;
     }
+    toast({
+      title: locale === "es" ? "¡Prueba iniciada!" : "Trial started!",
+      description: locale === "es" ? "Tienes 30 días de Premium gratis." : "You have 30 days of Premium for free.",
+    });
+    router.push(getLocalePath("/dashboard/billing"));
   };
 
   const handleSelect = (planKey: string) => {
+    if (planKey === "FREE") return;
     if (!user) {
       router.push(`${getLocalePath("/login")}?returnUrl=${encodeURIComponent(getLocalePath("/pricing"))}`);
       return;
@@ -131,82 +124,99 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="container mx-auto py-12 px-4">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4">
+    <div className="container mx-auto px-4 py-10 max-w-6xl">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <h1 className="text-2xl font-bold mb-2">
           {locale === "es" ? "Planes y Precios" : "Plans & Pricing"}
         </h1>
-        <p className="text-xl text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           {locale === "es"
-            ? "Elige el plan perfecto para tu negocio"
-            : "Choose the perfect plan for your business"}
+            ? "Elige el plan perfecto para tu negocio inmobiliario"
+            : "Choose the perfect plan for your real estate business"}
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        {PLANS.map((plan) => {
+      {/* 4-column grid */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {ALL_PLANS.map((plan) => {
           const isCurrent = currentPlan === plan.key;
+          const isFree = plan.key === "FREE";
           return (
             <Card
               key={plan.key}
-              className={`relative flex flex-col ${plan.popular ? "border-primary shadow-lg" : ""}`}
+              className={`relative flex flex-col transition-shadow ${
+                plan.popular
+                  ? "border-primary shadow-lg shadow-primary/10 ring-1 ring-primary"
+                  : "hover:shadow-md"
+              }`}
             >
               {plan.popular && (
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                  {locale === "es" ? "Más popular" : "Most popular"}
-                </Badge>
+                <div className="absolute -top-3 inset-x-0 flex justify-center">
+                  <Badge className="bg-primary text-primary-foreground px-3 whitespace-nowrap">
+                    {locale === "es" ? "Más popular" : "Most popular"}
+                  </Badge>
+                </div>
               )}
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {locale === "es" ? plan.nameEs : plan.nameEn}
-                </CardTitle>
-                <CardDescription>
-                  {locale === "es" ? plan.descriptionEs : plan.descriptionEn}
-                </CardDescription>
-                <div className="mt-3">
-                  {plan.price === 0 ? (
+
+              <CardHeader className="pb-4 pt-6">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-base">
+                      {locale === "es" ? plan.nameEs : plan.nameEn}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {locale === "es" ? plan.descriptionEs : plan.descriptionEn}
+                    </p>
+                  </div>
+                  {isCurrent && (
+                    <Badge variant="secondary" className="text-xs shrink-0">
+                      {locale === "es" ? "Actual" : "Current"}
+                    </Badge>
+                  )}
+                </div>
+                <div className="mt-4">
+                  {isFree ? (
                     <span className="text-3xl font-bold">{locale === "es" ? "Gratis" : "Free"}</span>
                   ) : (
                     <>
                       <span className="text-3xl font-bold">{plan.price}</span>
-                      <span className="text-muted-foreground ml-1">
-                        {plan.currency}/{locale === "es" ? "mes" : "month"}
+                      <span className="text-muted-foreground text-sm ml-1">
+                        BOB/{locale === "es" ? "mes" : "month"}
                       </span>
                     </>
                   )}
                 </div>
               </CardHeader>
 
-              <CardContent className="flex-1">
-                <ul className="space-y-2">
+              <CardContent className="flex-1 pb-4">
+                <ul className="space-y-2.5">
                   {plan.features.map((f, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm">
-                      <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                      {locale === "es" ? f.es : f.en}
+                      <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{locale === "es" ? f.es : f.en}</span>
                     </li>
                   ))}
                 </ul>
               </CardContent>
 
-              <CardFooter className="flex flex-col gap-2">
-                {plan.key === "FREE" ? (
-                  <>
-                    {isCurrent ? (
-                      <Button className="w-full" variant="outline" disabled>
-                        {locale === "es" ? "Plan actual" : "Current plan"}
-                      </Button>
-                    ) : (
-                      <Button
-                        className="w-full"
-                        variant="outline"
-                        onClick={handleFreeTrial}
-                        disabled={trialLoading}
-                      >
-                        {trialLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                        {locale === "es" ? "Prueba gratis 30 días" : "30-day free trial"}
-                      </Button>
-                    )}
-                  </>
+              <CardFooter className="pt-0">
+                {isFree ? (
+                  isCurrent ? (
+                    <Button className="w-full" variant="outline" disabled>
+                      {locale === "es" ? "Plan actual" : "Current plan"}
+                    </Button>
+                  ) : (
+                    <Button
+                      className="w-full"
+                      variant="outline"
+                      onClick={handleFreeTrial}
+                      disabled={trialLoading}
+                    >
+                      {trialLoading && <Loader2 className="h-3 w-3 mr-1.5 animate-spin" />}
+                      {locale === "es" ? "Prueba gratis 30 días" : "30-day free trial"}
+                    </Button>
+                  )
                 ) : (
                   <Button
                     className="w-full"
@@ -225,11 +235,19 @@ export default function PricingPage() {
         })}
       </div>
 
-      <div className="mt-10 text-center space-y-1 text-sm text-muted-foreground">
-        <p>{locale === "es" ? "Precios en bolivianos (BOB). Puedes cancelar en cualquier momento." : "Prices in bolivianos (BOB). Cancel anytime."}</p>
+      {/* Footer note */}
+      <div className="mt-8 text-center space-y-1 text-xs text-muted-foreground">
+        <p>
+          {locale === "es"
+            ? "Precios en bolivianos (BOB). Puedes cancelar en cualquier momento."
+            : "Prices in bolivianos (BOB). Cancel anytime."}
+        </p>
         <p>
           {locale === "es" ? "¿Ya tienes un pago pendiente?" : "Already have a pending payment?"}{" "}
-          <button className="text-primary hover:underline" onClick={() => router.push(getLocalePath("/dashboard/billing"))}>
+          <button
+            className="text-primary hover:underline"
+            onClick={() => router.push(getLocalePath("/dashboard/billing"))}
+          >
             {locale === "es" ? "Ver estado del pago" : "View payment status"}
           </button>
         </p>

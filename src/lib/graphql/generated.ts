@@ -2541,12 +2541,6 @@ export function useTestConnectionLazyQuery(baseOptions?: ApolloReactHooks.LazyQu
           return ApolloReactHooks.useLazyQuery<TestConnectionQuery, TestConnectionQueryVariables>(TestConnectionDocument, options);
         }
 // @ts-ignore
-export function useTestConnectionSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<TestConnectionQuery, TestConnectionQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<TestConnectionQuery, TestConnectionQueryVariables>;
-export function useTestConnectionSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<TestConnectionQuery, TestConnectionQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<TestConnectionQuery | undefined, TestConnectionQueryVariables>;
-export function useTestConnectionSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<TestConnectionQuery, TestConnectionQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<TestConnectionQuery, TestConnectionQueryVariables>(TestConnectionDocument, options);
-        }
 export type TestConnectionQueryHookResult = ReturnType<typeof useTestConnectionQuery>;
 export type TestConnectionLazyQueryHookResult = ReturnType<typeof useTestConnectionLazyQuery>;
 export type TestConnectionQueryResult = ApolloReactCommon.QueryResult<TestConnectionQuery, TestConnectionQueryVariables>;
@@ -3226,12 +3220,6 @@ export function useAdminUsersLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryH
           return ApolloReactHooks.useLazyQuery<AdminUsersQuery, AdminUsersQueryVariables>(AdminUsersDocument, options);
         }
 // @ts-ignore
-export function useAdminUsersSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AdminUsersQuery, AdminUsersQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminUsersQuery, AdminUsersQueryVariables>;
-export function useAdminUsersSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminUsersQuery, AdminUsersQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminUsersQuery | undefined, AdminUsersQueryVariables>;
-export function useAdminUsersSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminUsersQuery, AdminUsersQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AdminUsersQuery, AdminUsersQueryVariables>(AdminUsersDocument, options);
-        }
 export type AdminUsersQueryHookResult = ReturnType<typeof useAdminUsersQuery>;
 export type AdminUsersLazyQueryHookResult = ReturnType<typeof useAdminUsersLazyQuery>;
 export type AdminUsersQueryResult = ApolloReactCommon.QueryResult<AdminUsersQuery, AdminUsersQueryVariables>;
@@ -3270,12 +3258,6 @@ export function useAdminPropertiesLazyQuery(baseOptions?: ApolloReactHooks.LazyQ
           return ApolloReactHooks.useLazyQuery<AdminPropertiesQuery, AdminPropertiesQueryVariables>(AdminPropertiesDocument, options);
         }
 // @ts-ignore
-export function useAdminPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AdminPropertiesQuery, AdminPropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminPropertiesQuery, AdminPropertiesQueryVariables>;
-export function useAdminPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminPropertiesQuery, AdminPropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminPropertiesQuery | undefined, AdminPropertiesQueryVariables>;
-export function useAdminPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminPropertiesQuery, AdminPropertiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AdminPropertiesQuery, AdminPropertiesQueryVariables>(AdminPropertiesDocument, options);
-        }
 export type AdminPropertiesQueryHookResult = ReturnType<typeof useAdminPropertiesQuery>;
 export type AdminPropertiesLazyQueryHookResult = ReturnType<typeof useAdminPropertiesLazyQuery>;
 export type AdminPropertiesQueryResult = ApolloReactCommon.QueryResult<AdminPropertiesQuery, AdminPropertiesQueryVariables>;
@@ -3303,12 +3285,6 @@ export function useAdminPaymentsLazyQuery(baseOptions?: ApolloReactHooks.LazyQue
           return ApolloReactHooks.useLazyQuery<AdminPaymentsQuery, AdminPaymentsQueryVariables>(AdminPaymentsDocument, options);
         }
 // @ts-ignore
-export function useAdminPaymentsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AdminPaymentsQuery, AdminPaymentsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminPaymentsQuery, AdminPaymentsQueryVariables>;
-export function useAdminPaymentsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminPaymentsQuery, AdminPaymentsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminPaymentsQuery | undefined, AdminPaymentsQueryVariables>;
-export function useAdminPaymentsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminPaymentsQuery, AdminPaymentsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AdminPaymentsQuery, AdminPaymentsQueryVariables>(AdminPaymentsDocument, options);
-        }
 export type AdminPaymentsQueryHookResult = ReturnType<typeof useAdminPaymentsQuery>;
 export type AdminPaymentsLazyQueryHookResult = ReturnType<typeof useAdminPaymentsLazyQuery>;
 export type AdminPaymentsQueryResult = ApolloReactCommon.QueryResult<AdminPaymentsQuery, AdminPaymentsQueryVariables>;
@@ -3337,12 +3313,6 @@ export function useAdminSettingsLazyQuery(baseOptions?: ApolloReactHooks.LazyQue
           return ApolloReactHooks.useLazyQuery<AdminSettingsQuery, AdminSettingsQueryVariables>(AdminSettingsDocument, options);
         }
 // @ts-ignore
-export function useAdminSettingsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AdminSettingsQuery, AdminSettingsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminSettingsQuery, AdminSettingsQueryVariables>;
-export function useAdminSettingsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminSettingsQuery, AdminSettingsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AdminSettingsQuery | undefined, AdminSettingsQueryVariables>;
-export function useAdminSettingsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AdminSettingsQuery, AdminSettingsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AdminSettingsQuery, AdminSettingsQueryVariables>(AdminSettingsDocument, options);
-        }
 export type AdminSettingsQueryHookResult = ReturnType<typeof useAdminSettingsQuery>;
 export type AdminSettingsLazyQueryHookResult = ReturnType<typeof useAdminSettingsLazyQuery>;
 export type AdminSettingsQueryResult = ApolloReactCommon.QueryResult<AdminSettingsQuery, AdminSettingsQueryVariables>;
@@ -3378,12 +3348,6 @@ export function usePropertyAnalyticsLazyQuery(baseOptions?: ApolloReactHooks.Laz
           return ApolloReactHooks.useLazyQuery<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>(PropertyAnalyticsDocument, options);
         }
 // @ts-ignore
-export function usePropertyAnalyticsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>;
-export function usePropertyAnalyticsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyAnalyticsQuery | undefined, PropertyAnalyticsQueryVariables>;
-export function usePropertyAnalyticsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>(PropertyAnalyticsDocument, options);
-        }
 export type PropertyAnalyticsQueryHookResult = ReturnType<typeof usePropertyAnalyticsQuery>;
 export type PropertyAnalyticsLazyQueryHookResult = ReturnType<typeof usePropertyAnalyticsLazyQuery>;
 export type PropertyAnalyticsQueryResult = ApolloReactCommon.QueryResult<PropertyAnalyticsQuery, PropertyAnalyticsQueryVariables>;
@@ -3412,12 +3376,6 @@ export function usePropertyViewHistoryLazyQuery(baseOptions?: ApolloReactHooks.L
           return ApolloReactHooks.useLazyQuery<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>(PropertyViewHistoryDocument, options);
         }
 // @ts-ignore
-export function usePropertyViewHistorySuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>;
-export function usePropertyViewHistorySuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyViewHistoryQuery | undefined, PropertyViewHistoryQueryVariables>;
-export function usePropertyViewHistorySuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>(PropertyViewHistoryDocument, options);
-        }
 export type PropertyViewHistoryQueryHookResult = ReturnType<typeof usePropertyViewHistoryQuery>;
 export type PropertyViewHistoryLazyQueryHookResult = ReturnType<typeof usePropertyViewHistoryLazyQuery>;
 export type PropertyViewHistoryQueryResult = ApolloReactCommon.QueryResult<PropertyViewHistoryQuery, PropertyViewHistoryQueryVariables>;
@@ -3440,12 +3398,6 @@ export function usePopularSearchesLazyQuery(baseOptions?: ApolloReactHooks.LazyQ
           return ApolloReactHooks.useLazyQuery<PopularSearchesQuery, PopularSearchesQueryVariables>(PopularSearchesDocument, options);
         }
 // @ts-ignore
-export function usePopularSearchesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PopularSearchesQuery, PopularSearchesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PopularSearchesQuery, PopularSearchesQueryVariables>;
-export function usePopularSearchesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PopularSearchesQuery, PopularSearchesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PopularSearchesQuery | undefined, PopularSearchesQueryVariables>;
-export function usePopularSearchesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PopularSearchesQuery, PopularSearchesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<PopularSearchesQuery, PopularSearchesQueryVariables>(PopularSearchesDocument, options);
-        }
 export type PopularSearchesQueryHookResult = ReturnType<typeof usePopularSearchesQuery>;
 export type PopularSearchesLazyQueryHookResult = ReturnType<typeof usePopularSearchesLazyQuery>;
 export type PopularSearchesQueryResult = ApolloReactCommon.QueryResult<PopularSearchesQuery, PopularSearchesQueryVariables>;
@@ -3491,12 +3443,6 @@ export function useMeLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptio
           return ApolloReactHooks.useLazyQuery<MeQuery, MeQueryVariables>(MeDocument, options);
         }
 // @ts-ignore
-export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MeQuery, MeQueryVariables>;
-export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MeQuery | undefined, MeQueryVariables>;
-export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MeQuery, MeQueryVariables>(MeDocument, options);
-        }
 export type MeQueryHookResult = ReturnType<typeof useMeQuery>;
 export type MeLazyQueryHookResult = ReturnType<typeof useMeLazyQuery>;
 export type MeQueryResult = ApolloReactCommon.QueryResult<MeQuery, MeQueryVariables>;
@@ -3760,12 +3706,6 @@ export function useValidateResetTokenLazyQuery(baseOptions?: ApolloReactHooks.La
           return ApolloReactHooks.useLazyQuery<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>(ValidateResetTokenDocument, options);
         }
 // @ts-ignore
-export function useValidateResetTokenSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>;
-export function useValidateResetTokenSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ValidateResetTokenQuery | undefined, ValidateResetTokenQueryVariables>;
-export function useValidateResetTokenSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>(ValidateResetTokenDocument, options);
-        }
 export type ValidateResetTokenQueryHookResult = ReturnType<typeof useValidateResetTokenQuery>;
 export type ValidateResetTokenLazyQueryHookResult = ReturnType<typeof useValidateResetTokenLazyQuery>;
 export type ValidateResetTokenQueryResult = ApolloReactCommon.QueryResult<ValidateResetTokenQuery, ValidateResetTokenQueryVariables>;
@@ -3783,12 +3723,6 @@ export function useValidateVerificationTokenLazyQuery(baseOptions?: ApolloReactH
           return ApolloReactHooks.useLazyQuery<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>(ValidateVerificationTokenDocument, options);
         }
 // @ts-ignore
-export function useValidateVerificationTokenSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>;
-export function useValidateVerificationTokenSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ValidateVerificationTokenQuery | undefined, ValidateVerificationTokenQueryVariables>;
-export function useValidateVerificationTokenSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>(ValidateVerificationTokenDocument, options);
-        }
 export type ValidateVerificationTokenQueryHookResult = ReturnType<typeof useValidateVerificationTokenQuery>;
 export type ValidateVerificationTokenLazyQueryHookResult = ReturnType<typeof useValidateVerificationTokenLazyQuery>;
 export type ValidateVerificationTokenQueryResult = ApolloReactCommon.QueryResult<ValidateVerificationTokenQuery, ValidateVerificationTokenQueryVariables>;
@@ -3889,12 +3823,6 @@ export function useComparePropertiesLazyQuery(baseOptions?: ApolloReactHooks.Laz
           return ApolloReactHooks.useLazyQuery<ComparePropertiesQuery, ComparePropertiesQueryVariables>(ComparePropertiesDocument, options);
         }
 // @ts-ignore
-export function useComparePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ComparePropertiesQuery, ComparePropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ComparePropertiesQuery, ComparePropertiesQueryVariables>;
-export function useComparePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ComparePropertiesQuery, ComparePropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ComparePropertiesQuery | undefined, ComparePropertiesQueryVariables>;
-export function useComparePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ComparePropertiesQuery, ComparePropertiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<ComparePropertiesQuery, ComparePropertiesQueryVariables>(ComparePropertiesDocument, options);
-        }
 export type ComparePropertiesQueryHookResult = ReturnType<typeof useComparePropertiesQuery>;
 export type ComparePropertiesLazyQueryHookResult = ReturnType<typeof useComparePropertiesLazyQuery>;
 export type ComparePropertiesQueryResult = ApolloReactCommon.QueryResult<ComparePropertiesQuery, ComparePropertiesQueryVariables>;
@@ -3916,12 +3844,6 @@ export function useMyComparisonsLazyQuery(baseOptions?: ApolloReactHooks.LazyQue
           return ApolloReactHooks.useLazyQuery<MyComparisonsQuery, MyComparisonsQueryVariables>(MyComparisonsDocument, options);
         }
 // @ts-ignore
-export function useMyComparisonsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MyComparisonsQuery, MyComparisonsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyComparisonsQuery, MyComparisonsQueryVariables>;
-export function useMyComparisonsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyComparisonsQuery, MyComparisonsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyComparisonsQuery | undefined, MyComparisonsQueryVariables>;
-export function useMyComparisonsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyComparisonsQuery, MyComparisonsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MyComparisonsQuery, MyComparisonsQueryVariables>(MyComparisonsDocument, options);
-        }
 export type MyComparisonsQueryHookResult = ReturnType<typeof useMyComparisonsQuery>;
 export type MyComparisonsLazyQueryHookResult = ReturnType<typeof useMyComparisonsLazyQuery>;
 export type MyComparisonsQueryResult = ApolloReactCommon.QueryResult<MyComparisonsQuery, MyComparisonsQueryVariables>;
@@ -3970,12 +3892,6 @@ export function useMyFavoritesLazyQuery(baseOptions?: ApolloReactHooks.LazyQuery
           return ApolloReactHooks.useLazyQuery<MyFavoritesQuery, MyFavoritesQueryVariables>(MyFavoritesDocument, options);
         }
 // @ts-ignore
-export function useMyFavoritesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MyFavoritesQuery, MyFavoritesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyFavoritesQuery, MyFavoritesQueryVariables>;
-export function useMyFavoritesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyFavoritesQuery, MyFavoritesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyFavoritesQuery | undefined, MyFavoritesQueryVariables>;
-export function useMyFavoritesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyFavoritesQuery, MyFavoritesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MyFavoritesQuery, MyFavoritesQueryVariables>(MyFavoritesDocument, options);
-        }
 export type MyFavoritesQueryHookResult = ReturnType<typeof useMyFavoritesQuery>;
 export type MyFavoritesLazyQueryHookResult = ReturnType<typeof useMyFavoritesLazyQuery>;
 export type MyFavoritesQueryResult = ApolloReactCommon.QueryResult<MyFavoritesQuery, MyFavoritesQueryVariables>;
@@ -3993,12 +3909,6 @@ export function useIsFavoritedLazyQuery(baseOptions?: ApolloReactHooks.LazyQuery
           return ApolloReactHooks.useLazyQuery<IsFavoritedQuery, IsFavoritedQueryVariables>(IsFavoritedDocument, options);
         }
 // @ts-ignore
-export function useIsFavoritedSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<IsFavoritedQuery, IsFavoritedQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<IsFavoritedQuery, IsFavoritedQueryVariables>;
-export function useIsFavoritedSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<IsFavoritedQuery, IsFavoritedQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<IsFavoritedQuery | undefined, IsFavoritedQueryVariables>;
-export function useIsFavoritedSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<IsFavoritedQuery, IsFavoritedQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<IsFavoritedQuery, IsFavoritedQueryVariables>(IsFavoritedDocument, options);
-        }
 export type IsFavoritedQueryHookResult = ReturnType<typeof useIsFavoritedQuery>;
 export type IsFavoritedLazyQueryHookResult = ReturnType<typeof useIsFavoritedLazyQuery>;
 export type IsFavoritedQueryResult = ApolloReactCommon.QueryResult<IsFavoritedQuery, IsFavoritedQueryVariables>;
@@ -4019,12 +3929,6 @@ export function useCountriesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHo
           return ApolloReactHooks.useLazyQuery<CountriesQuery, CountriesQueryVariables>(CountriesDocument, options);
         }
 // @ts-ignore
-export function useCountriesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<CountriesQuery, CountriesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<CountriesQuery, CountriesQueryVariables>;
-export function useCountriesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<CountriesQuery, CountriesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<CountriesQuery | undefined, CountriesQueryVariables>;
-export function useCountriesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<CountriesQuery, CountriesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<CountriesQuery, CountriesQueryVariables>(CountriesDocument, options);
-        }
 export type CountriesQueryHookResult = ReturnType<typeof useCountriesQuery>;
 export type CountriesLazyQueryHookResult = ReturnType<typeof useCountriesLazyQuery>;
 export type CountriesQueryResult = ApolloReactCommon.QueryResult<CountriesQuery, CountriesQueryVariables>;
@@ -4046,12 +3950,6 @@ export function useStatesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookO
           return ApolloReactHooks.useLazyQuery<StatesQuery, StatesQueryVariables>(StatesDocument, options);
         }
 // @ts-ignore
-export function useStatesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<StatesQuery, StatesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<StatesQuery, StatesQueryVariables>;
-export function useStatesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<StatesQuery, StatesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<StatesQuery | undefined, StatesQueryVariables>;
-export function useStatesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<StatesQuery, StatesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<StatesQuery, StatesQueryVariables>(StatesDocument, options);
-        }
 export type StatesQueryHookResult = ReturnType<typeof useStatesQuery>;
 export type StatesLazyQueryHookResult = ReturnType<typeof useStatesLazyQuery>;
 export type StatesQueryResult = ApolloReactCommon.QueryResult<StatesQuery, StatesQueryVariables>;
@@ -4075,12 +3973,6 @@ export function useCitiesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookO
           return ApolloReactHooks.useLazyQuery<CitiesQuery, CitiesQueryVariables>(CitiesDocument, options);
         }
 // @ts-ignore
-export function useCitiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<CitiesQuery, CitiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<CitiesQuery, CitiesQueryVariables>;
-export function useCitiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<CitiesQuery, CitiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<CitiesQuery | undefined, CitiesQueryVariables>;
-export function useCitiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<CitiesQuery, CitiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<CitiesQuery, CitiesQueryVariables>(CitiesDocument, options);
-        }
 export type CitiesQueryHookResult = ReturnType<typeof useCitiesQuery>;
 export type CitiesLazyQueryHookResult = ReturnType<typeof useCitiesLazyQuery>;
 export type CitiesQueryResult = ApolloReactCommon.QueryResult<CitiesQuery, CitiesQueryVariables>;
@@ -4104,12 +3996,6 @@ export function useZonesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOp
           return ApolloReactHooks.useLazyQuery<ZonesQuery, ZonesQueryVariables>(ZonesDocument, options);
         }
 // @ts-ignore
-export function useZonesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ZonesQuery, ZonesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ZonesQuery, ZonesQueryVariables>;
-export function useZonesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ZonesQuery, ZonesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ZonesQuery | undefined, ZonesQueryVariables>;
-export function useZonesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ZonesQuery, ZonesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<ZonesQuery, ZonesQueryVariables>(ZonesDocument, options);
-        }
 export type ZonesQueryHookResult = ReturnType<typeof useZonesQuery>;
 export type ZonesLazyQueryHookResult = ReturnType<typeof useZonesLazyQuery>;
 export type ZonesQueryResult = ApolloReactCommon.QueryResult<ZonesQuery, ZonesQueryVariables>;
@@ -4171,12 +4057,6 @@ export function useMyConversationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQ
           return ApolloReactHooks.useLazyQuery<MyConversationsQuery, MyConversationsQueryVariables>(MyConversationsDocument, options);
         }
 // @ts-ignore
-export function useMyConversationsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MyConversationsQuery, MyConversationsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyConversationsQuery, MyConversationsQueryVariables>;
-export function useMyConversationsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyConversationsQuery, MyConversationsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyConversationsQuery | undefined, MyConversationsQueryVariables>;
-export function useMyConversationsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyConversationsQuery, MyConversationsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MyConversationsQuery, MyConversationsQueryVariables>(MyConversationsDocument, options);
-        }
 export type MyConversationsQueryHookResult = ReturnType<typeof useMyConversationsQuery>;
 export type MyConversationsLazyQueryHookResult = ReturnType<typeof useMyConversationsLazyQuery>;
 export type MyConversationsQueryResult = ApolloReactCommon.QueryResult<MyConversationsQuery, MyConversationsQueryVariables>;
@@ -4234,12 +4114,6 @@ export function useConversationMessagesLazyQuery(baseOptions?: ApolloReactHooks.
           return ApolloReactHooks.useLazyQuery<ConversationMessagesQuery, ConversationMessagesQueryVariables>(ConversationMessagesDocument, options);
         }
 // @ts-ignore
-export function useConversationMessagesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ConversationMessagesQuery, ConversationMessagesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ConversationMessagesQuery, ConversationMessagesQueryVariables>;
-export function useConversationMessagesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ConversationMessagesQuery, ConversationMessagesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ConversationMessagesQuery | undefined, ConversationMessagesQueryVariables>;
-export function useConversationMessagesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ConversationMessagesQuery, ConversationMessagesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<ConversationMessagesQuery, ConversationMessagesQueryVariables>(ConversationMessagesDocument, options);
-        }
 export type ConversationMessagesQueryHookResult = ReturnType<typeof useConversationMessagesQuery>;
 export type ConversationMessagesLazyQueryHookResult = ReturnType<typeof useConversationMessagesLazyQuery>;
 export type ConversationMessagesQueryResult = ApolloReactCommon.QueryResult<ConversationMessagesQuery, ConversationMessagesQueryVariables>;
@@ -4261,12 +4135,6 @@ export function useConversationWithPropertyLazyQuery(baseOptions?: ApolloReactHo
           return ApolloReactHooks.useLazyQuery<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>(ConversationWithPropertyDocument, options);
         }
 // @ts-ignore
-export function useConversationWithPropertySuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>;
-export function useConversationWithPropertySuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ConversationWithPropertyQuery | undefined, ConversationWithPropertyQueryVariables>;
-export function useConversationWithPropertySuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>(ConversationWithPropertyDocument, options);
-        }
 export type ConversationWithPropertyQueryHookResult = ReturnType<typeof useConversationWithPropertyQuery>;
 export type ConversationWithPropertyLazyQueryHookResult = ReturnType<typeof useConversationWithPropertyLazyQuery>;
 export type ConversationWithPropertyQueryResult = ApolloReactCommon.QueryResult<ConversationWithPropertyQuery, ConversationWithPropertyQueryVariables>;
@@ -4302,12 +4170,6 @@ export function useNotificationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQue
           return ApolloReactHooks.useLazyQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, options);
         }
 // @ts-ignore
-export function useNotificationsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<NotificationsQuery, NotificationsQueryVariables>;
-export function useNotificationsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<NotificationsQuery | undefined, NotificationsQueryVariables>;
-export function useNotificationsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, options);
-        }
 export type NotificationsQueryHookResult = ReturnType<typeof useNotificationsQuery>;
 export type NotificationsLazyQueryHookResult = ReturnType<typeof useNotificationsLazyQuery>;
 export type NotificationsQueryResult = ApolloReactCommon.QueryResult<NotificationsQuery, NotificationsQueryVariables>;
@@ -4325,12 +4187,6 @@ export function useUnreadNotificationsCountLazyQuery(baseOptions?: ApolloReactHo
           return ApolloReactHooks.useLazyQuery<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>(UnreadNotificationsCountDocument, options);
         }
 // @ts-ignore
-export function useUnreadNotificationsCountSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>;
-export function useUnreadNotificationsCountSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<UnreadNotificationsCountQuery | undefined, UnreadNotificationsCountQueryVariables>;
-export function useUnreadNotificationsCountSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>(UnreadNotificationsCountDocument, options);
-        }
 export type UnreadNotificationsCountQueryHookResult = ReturnType<typeof useUnreadNotificationsCountQuery>;
 export type UnreadNotificationsCountLazyQueryHookResult = ReturnType<typeof useUnreadNotificationsCountLazyQuery>;
 export type UnreadNotificationsCountQueryResult = ApolloReactCommon.QueryResult<UnreadNotificationsCountQuery, UnreadNotificationsCountQueryVariables>;
@@ -4362,12 +4218,6 @@ export function useMyPaymentsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryH
           return ApolloReactHooks.useLazyQuery<MyPaymentsQuery, MyPaymentsQueryVariables>(MyPaymentsDocument, options);
         }
 // @ts-ignore
-export function useMyPaymentsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MyPaymentsQuery, MyPaymentsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyPaymentsQuery, MyPaymentsQueryVariables>;
-export function useMyPaymentsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyPaymentsQuery, MyPaymentsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyPaymentsQuery | undefined, MyPaymentsQueryVariables>;
-export function useMyPaymentsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyPaymentsQuery, MyPaymentsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MyPaymentsQuery, MyPaymentsQueryVariables>(MyPaymentsDocument, options);
-        }
 export type MyPaymentsQueryHookResult = ReturnType<typeof useMyPaymentsQuery>;
 export type MyPaymentsLazyQueryHookResult = ReturnType<typeof useMyPaymentsLazyQuery>;
 export type MyPaymentsQueryResult = ApolloReactCommon.QueryResult<MyPaymentsQuery, MyPaymentsQueryVariables>;
@@ -4385,12 +4235,6 @@ export function useAvailablePaymentMethodsLazyQuery(baseOptions?: ApolloReactHoo
           return ApolloReactHooks.useLazyQuery<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>(AvailablePaymentMethodsDocument, options);
         }
 // @ts-ignore
-export function useAvailablePaymentMethodsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>;
-export function useAvailablePaymentMethodsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AvailablePaymentMethodsQuery | undefined, AvailablePaymentMethodsQueryVariables>;
-export function useAvailablePaymentMethodsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>(AvailablePaymentMethodsDocument, options);
-        }
 export type AvailablePaymentMethodsQueryHookResult = ReturnType<typeof useAvailablePaymentMethodsQuery>;
 export type AvailablePaymentMethodsLazyQueryHookResult = ReturnType<typeof useAvailablePaymentMethodsLazyQuery>;
 export type AvailablePaymentMethodsQueryResult = ApolloReactCommon.QueryResult<AvailablePaymentMethodsQuery, AvailablePaymentMethodsQueryVariables>;
@@ -4500,12 +4344,6 @@ export function usePropertiesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryH
           return ApolloReactHooks.useLazyQuery<PropertiesQuery, PropertiesQueryVariables>(PropertiesDocument, options);
         }
 // @ts-ignore
-export function usePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PropertiesQuery, PropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertiesQuery, PropertiesQueryVariables>;
-export function usePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertiesQuery, PropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertiesQuery | undefined, PropertiesQueryVariables>;
-export function usePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertiesQuery, PropertiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<PropertiesQuery, PropertiesQueryVariables>(PropertiesDocument, options);
-        }
 export type PropertiesQueryHookResult = ReturnType<typeof usePropertiesQuery>;
 export type PropertiesLazyQueryHookResult = ReturnType<typeof usePropertiesLazyQuery>;
 export type PropertiesQueryResult = ApolloReactCommon.QueryResult<PropertiesQuery, PropertiesQueryVariables>;
@@ -4586,12 +4424,6 @@ export function usePropertyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHoo
           return ApolloReactHooks.useLazyQuery<PropertyQuery, PropertyQueryVariables>(PropertyDocument, options);
         }
 // @ts-ignore
-export function usePropertySuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PropertyQuery, PropertyQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyQuery, PropertyQueryVariables>;
-export function usePropertySuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyQuery, PropertyQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyQuery | undefined, PropertyQueryVariables>;
-export function usePropertySuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyQuery, PropertyQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<PropertyQuery, PropertyQueryVariables>(PropertyDocument, options);
-        }
 export type PropertyQueryHookResult = ReturnType<typeof usePropertyQuery>;
 export type PropertyLazyQueryHookResult = ReturnType<typeof usePropertyLazyQuery>;
 export type PropertyQueryResult = ApolloReactCommon.QueryResult<PropertyQuery, PropertyQueryVariables>;
@@ -4649,12 +4481,6 @@ export function useSearchPropertiesLazyQuery(baseOptions?: ApolloReactHooks.Lazy
           return ApolloReactHooks.useLazyQuery<SearchPropertiesQuery, SearchPropertiesQueryVariables>(SearchPropertiesDocument, options);
         }
 // @ts-ignore
-export function useSearchPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<SearchPropertiesQuery, SearchPropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<SearchPropertiesQuery, SearchPropertiesQueryVariables>;
-export function useSearchPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<SearchPropertiesQuery, SearchPropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<SearchPropertiesQuery | undefined, SearchPropertiesQueryVariables>;
-export function useSearchPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<SearchPropertiesQuery, SearchPropertiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<SearchPropertiesQuery, SearchPropertiesQueryVariables>(SearchPropertiesDocument, options);
-        }
 export type SearchPropertiesQueryHookResult = ReturnType<typeof useSearchPropertiesQuery>;
 export type SearchPropertiesLazyQueryHookResult = ReturnType<typeof useSearchPropertiesLazyQuery>;
 export type SearchPropertiesQueryResult = ApolloReactCommon.QueryResult<SearchPropertiesQuery, SearchPropertiesQueryVariables>;
@@ -4773,12 +4599,6 @@ export function useMyPropertiesLazyQuery(baseOptions?: ApolloReactHooks.LazyQuer
           return ApolloReactHooks.useLazyQuery<MyPropertiesQuery, MyPropertiesQueryVariables>(MyPropertiesDocument, options);
         }
 // @ts-ignore
-export function useMyPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MyPropertiesQuery, MyPropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyPropertiesQuery, MyPropertiesQueryVariables>;
-export function useMyPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyPropertiesQuery, MyPropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MyPropertiesQuery | undefined, MyPropertiesQueryVariables>;
-export function useMyPropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MyPropertiesQuery, MyPropertiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MyPropertiesQuery, MyPropertiesQueryVariables>(MyPropertiesDocument, options);
-        }
 export type MyPropertiesQueryHookResult = ReturnType<typeof useMyPropertiesQuery>;
 export type MyPropertiesLazyQueryHookResult = ReturnType<typeof useMyPropertiesLazyQuery>;
 export type MyPropertiesQueryResult = ApolloReactCommon.QueryResult<MyPropertiesQuery, MyPropertiesQueryVariables>;
@@ -4859,12 +4679,6 @@ export function usePropertyBySlugLazyQuery(baseOptions?: ApolloReactHooks.LazyQu
           return ApolloReactHooks.useLazyQuery<PropertyBySlugQuery, PropertyBySlugQueryVariables>(PropertyBySlugDocument, options);
         }
 // @ts-ignore
-export function usePropertyBySlugSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PropertyBySlugQuery, PropertyBySlugQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyBySlugQuery, PropertyBySlugQueryVariables>;
-export function usePropertyBySlugSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyBySlugQuery, PropertyBySlugQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PropertyBySlugQuery | undefined, PropertyBySlugQueryVariables>;
-export function usePropertyBySlugSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PropertyBySlugQuery, PropertyBySlugQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<PropertyBySlugQuery, PropertyBySlugQueryVariables>(PropertyBySlugDocument, options);
-        }
 export type PropertyBySlugQueryHookResult = ReturnType<typeof usePropertyBySlugQuery>;
 export type PropertyBySlugLazyQueryHookResult = ReturnType<typeof usePropertyBySlugLazyQuery>;
 export type PropertyBySlugQueryResult = ApolloReactCommon.QueryResult<PropertyBySlugQuery, PropertyBySlugQueryVariables>;
@@ -4903,12 +4717,6 @@ export function useAutocompletePropertiesLazyQuery(baseOptions?: ApolloReactHook
           return ApolloReactHooks.useLazyQuery<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>(AutocompletePropertiesDocument, options);
         }
 // @ts-ignore
-export function useAutocompletePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>;
-export function useAutocompletePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AutocompletePropertiesQuery | undefined, AutocompletePropertiesQueryVariables>;
-export function useAutocompletePropertiesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>(AutocompletePropertiesDocument, options);
-        }
 export type AutocompletePropertiesQueryHookResult = ReturnType<typeof useAutocompletePropertiesQuery>;
 export type AutocompletePropertiesLazyQueryHookResult = ReturnType<typeof useAutocompletePropertiesLazyQuery>;
 export type AutocompletePropertiesQueryResult = ApolloReactCommon.QueryResult<AutocompletePropertiesQuery, AutocompletePropertiesQueryVariables>;
@@ -4951,12 +4759,6 @@ export function useMarketAnalysisLazyQuery(baseOptions?: ApolloReactHooks.LazyQu
           return ApolloReactHooks.useLazyQuery<MarketAnalysisQuery, MarketAnalysisQueryVariables>(MarketAnalysisDocument, options);
         }
 // @ts-ignore
-export function useMarketAnalysisSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MarketAnalysisQuery, MarketAnalysisQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MarketAnalysisQuery, MarketAnalysisQueryVariables>;
-export function useMarketAnalysisSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MarketAnalysisQuery, MarketAnalysisQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MarketAnalysisQuery | undefined, MarketAnalysisQueryVariables>;
-export function useMarketAnalysisSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MarketAnalysisQuery, MarketAnalysisQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MarketAnalysisQuery, MarketAnalysisQueryVariables>(MarketAnalysisDocument, options);
-        }
 export type MarketAnalysisQueryHookResult = ReturnType<typeof useMarketAnalysisQuery>;
 export type MarketAnalysisLazyQueryHookResult = ReturnType<typeof useMarketAnalysisLazyQuery>;
 export type MarketAnalysisQueryResult = ApolloReactCommon.QueryResult<MarketAnalysisQuery, MarketAnalysisQueryVariables>;
@@ -4981,12 +4783,6 @@ export function useStatesForReportsLazyQuery(baseOptions?: ApolloReactHooks.Lazy
           return ApolloReactHooks.useLazyQuery<StatesForReportsQuery, StatesForReportsQueryVariables>(StatesForReportsDocument, options);
         }
 // @ts-ignore
-export function useStatesForReportsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<StatesForReportsQuery, StatesForReportsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<StatesForReportsQuery, StatesForReportsQueryVariables>;
-export function useStatesForReportsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<StatesForReportsQuery, StatesForReportsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<StatesForReportsQuery | undefined, StatesForReportsQueryVariables>;
-export function useStatesForReportsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<StatesForReportsQuery, StatesForReportsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<StatesForReportsQuery, StatesForReportsQueryVariables>(StatesForReportsDocument, options);
-        }
 export type StatesForReportsQueryHookResult = ReturnType<typeof useStatesForReportsQuery>;
 export type StatesForReportsLazyQueryHookResult = ReturnType<typeof useStatesForReportsLazyQuery>;
 export type StatesForReportsQueryResult = ApolloReactCommon.QueryResult<StatesForReportsQuery, StatesForReportsQueryVariables>;
@@ -5020,12 +4816,6 @@ export function useMySavedSearchesLazyQuery(baseOptions?: ApolloReactHooks.LazyQ
           return ApolloReactHooks.useLazyQuery<MySavedSearchesQuery, MySavedSearchesQueryVariables>(MySavedSearchesDocument, options);
         }
 // @ts-ignore
-export function useMySavedSearchesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MySavedSearchesQuery, MySavedSearchesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MySavedSearchesQuery, MySavedSearchesQueryVariables>;
-export function useMySavedSearchesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MySavedSearchesQuery, MySavedSearchesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MySavedSearchesQuery | undefined, MySavedSearchesQueryVariables>;
-export function useMySavedSearchesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MySavedSearchesQuery, MySavedSearchesQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MySavedSearchesQuery, MySavedSearchesQueryVariables>(MySavedSearchesDocument, options);
-        }
 export type MySavedSearchesQueryHookResult = ReturnType<typeof useMySavedSearchesQuery>;
 export type MySavedSearchesLazyQueryHookResult = ReturnType<typeof useMySavedSearchesLazyQuery>;
 export type MySavedSearchesQueryResult = ApolloReactCommon.QueryResult<MySavedSearchesQuery, MySavedSearchesQueryVariables>;
@@ -5059,12 +4849,6 @@ export function useSavedSearchLazyQuery(baseOptions?: ApolloReactHooks.LazyQuery
           return ApolloReactHooks.useLazyQuery<SavedSearchQuery, SavedSearchQueryVariables>(SavedSearchDocument, options);
         }
 // @ts-ignore
-export function useSavedSearchSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<SavedSearchQuery, SavedSearchQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<SavedSearchQuery, SavedSearchQueryVariables>;
-export function useSavedSearchSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<SavedSearchQuery, SavedSearchQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<SavedSearchQuery | undefined, SavedSearchQueryVariables>;
-export function useSavedSearchSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<SavedSearchQuery, SavedSearchQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<SavedSearchQuery, SavedSearchQueryVariables>(SavedSearchDocument, options);
-        }
 export type SavedSearchQueryHookResult = ReturnType<typeof useSavedSearchQuery>;
 export type SavedSearchLazyQueryHookResult = ReturnType<typeof useSavedSearchLazyQuery>;
 export type SavedSearchQueryResult = ApolloReactCommon.QueryResult<SavedSearchQuery, SavedSearchQueryVariables>;
@@ -5091,12 +4875,6 @@ export function useCurrentSubscriptionLazyQuery(baseOptions?: ApolloReactHooks.L
           return ApolloReactHooks.useLazyQuery<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>(CurrentSubscriptionDocument, options);
         }
 // @ts-ignore
-export function useCurrentSubscriptionSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>;
-export function useCurrentSubscriptionSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<CurrentSubscriptionQuery | undefined, CurrentSubscriptionQueryVariables>;
-export function useCurrentSubscriptionSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>(CurrentSubscriptionDocument, options);
-        }
 export type CurrentSubscriptionQueryHookResult = ReturnType<typeof useCurrentSubscriptionQuery>;
 export type CurrentSubscriptionLazyQueryHookResult = ReturnType<typeof useCurrentSubscriptionLazyQuery>;
 export type CurrentSubscriptionQueryResult = ApolloReactCommon.QueryResult<CurrentSubscriptionQuery, CurrentSubscriptionQueryVariables>;
@@ -5123,12 +4901,6 @@ export function useUserSubscriptionsLazyQuery(baseOptions?: ApolloReactHooks.Laz
           return ApolloReactHooks.useLazyQuery<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>(UserSubscriptionsDocument, options);
         }
 // @ts-ignore
-export function useUserSubscriptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>;
-export function useUserSubscriptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<UserSubscriptionsQuery | undefined, UserSubscriptionsQueryVariables>;
-export function useUserSubscriptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>) {
-          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>(UserSubscriptionsDocument, options);
-        }
 export type UserSubscriptionsQueryHookResult = ReturnType<typeof useUserSubscriptionsQuery>;
 export type UserSubscriptionsLazyQueryHookResult = ReturnType<typeof useUserSubscriptionsLazyQuery>;
 export type UserSubscriptionsQueryResult = ApolloReactCommon.QueryResult<UserSubscriptionsQuery, UserSubscriptionsQueryVariables>;
