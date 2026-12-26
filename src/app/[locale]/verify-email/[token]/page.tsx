@@ -80,7 +80,7 @@ export default function VerifyEmailPage() {
 
       if (result.data?.verifyEmail) {
         const { access_token, user } = result.data.verifyEmail;
-        setAuth(user, access_token);
+        setAuth(user as any, access_token);
         setVerificationSuccess(true);
 
         // Clear pending email from localStorage

@@ -45,7 +45,7 @@ export interface PropertyFormData {
   zoneId?: number;
 
   // Step 4: Media (handled separately)
-  images?: File[];
+  images?: string[];
   videoUrls?: string[];
 
   // Step 5: Features

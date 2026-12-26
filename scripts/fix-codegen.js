@@ -58,6 +58,16 @@ content = content.replace(
   ""
 );
 
+// Apollo Client 4 no longer exports MutationFunction / BaseMutationOptions
+content = content.replace(
+  /ApolloReactCommon\.MutationFunction<([^;]*)>;/g,
+  "ApolloReactCommon.MutationTuple<$1>[0];"
+);
+content = content.replace(
+  /ApolloReactCommon\.BaseMutationOptions</g,
+  "ApolloReactCommon.MutationHookOptions<"
+);
+
 fs.writeFileSync(filePath, content, "utf8");
 const remaining = (content.match(/useSuspenseQuery|SuspenseQuery|skipToken/g) || []).length;
 console.log(

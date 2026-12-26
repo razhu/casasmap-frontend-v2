@@ -2552,14 +2552,14 @@ export const ApprovePropertyDocument = gql`
   }
 }
     `;
-export type ApprovePropertyMutationFn = ApolloReactCommon.MutationFunction<ApprovePropertyMutation, ApprovePropertyMutationVariables>;
+export type ApprovePropertyMutationFn = ApolloReactCommon.MutationTuple<ApprovePropertyMutation, ApprovePropertyMutationVariables>[0];
 export function useApprovePropertyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ApprovePropertyMutation, ApprovePropertyMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ApprovePropertyMutation, ApprovePropertyMutationVariables>(ApprovePropertyDocument, options);
       }
 export type ApprovePropertyMutationHookResult = ReturnType<typeof useApprovePropertyMutation>;
 export type ApprovePropertyMutationResult = ApolloReactCommon.MutationResult<ApprovePropertyMutation>;
-export type ApprovePropertyMutationOptions = ApolloReactCommon.BaseMutationOptions<ApprovePropertyMutation, ApprovePropertyMutationVariables>;
+export type ApprovePropertyMutationOptions = ApolloReactCommon.MutationHookOptions<ApprovePropertyMutation, ApprovePropertyMutationVariables>;
 export const RejectPropertyDocument = gql`
     mutation RejectProperty($id: String!, $reason: String!) {
   rejectProperty(id: $id, reason: $reason) {
@@ -2568,14 +2568,14 @@ export const RejectPropertyDocument = gql`
   }
 }
     `;
-export type RejectPropertyMutationFn = ApolloReactCommon.MutationFunction<RejectPropertyMutation, RejectPropertyMutationVariables>;
+export type RejectPropertyMutationFn = ApolloReactCommon.MutationTuple<RejectPropertyMutation, RejectPropertyMutationVariables>[0];
 export function useRejectPropertyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RejectPropertyMutation, RejectPropertyMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<RejectPropertyMutation, RejectPropertyMutationVariables>(RejectPropertyDocument, options);
       }
 export type RejectPropertyMutationHookResult = ReturnType<typeof useRejectPropertyMutation>;
 export type RejectPropertyMutationResult = ApolloReactCommon.MutationResult<RejectPropertyMutation>;
-export type RejectPropertyMutationOptions = ApolloReactCommon.BaseMutationOptions<RejectPropertyMutation, RejectPropertyMutationVariables>;
+export type RejectPropertyMutationOptions = ApolloReactCommon.MutationHookOptions<RejectPropertyMutation, RejectPropertyMutationVariables>;
 export const ApprovePaymentDocument = gql`
     mutation ApprovePayment($input: ApprovePaymentInput!) {
   approvePayment(input: $input) {
@@ -2585,14 +2585,14 @@ export const ApprovePaymentDocument = gql`
   }
 }
     `;
-export type ApprovePaymentMutationFn = ApolloReactCommon.MutationFunction<ApprovePaymentMutation, ApprovePaymentMutationVariables>;
+export type ApprovePaymentMutationFn = ApolloReactCommon.MutationTuple<ApprovePaymentMutation, ApprovePaymentMutationVariables>[0];
 export function useApprovePaymentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ApprovePaymentMutation, ApprovePaymentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ApprovePaymentMutation, ApprovePaymentMutationVariables>(ApprovePaymentDocument, options);
       }
 export type ApprovePaymentMutationHookResult = ReturnType<typeof useApprovePaymentMutation>;
 export type ApprovePaymentMutationResult = ApolloReactCommon.MutationResult<ApprovePaymentMutation>;
-export type ApprovePaymentMutationOptions = ApolloReactCommon.BaseMutationOptions<ApprovePaymentMutation, ApprovePaymentMutationVariables>;
+export type ApprovePaymentMutationOptions = ApolloReactCommon.MutationHookOptions<ApprovePaymentMutation, ApprovePaymentMutationVariables>;
 export const RejectPaymentDocument = gql`
     mutation RejectPayment($input: RejectPaymentInput!) {
   rejectPayment(input: $input) {
@@ -2602,14 +2602,14 @@ export const RejectPaymentDocument = gql`
   }
 }
     `;
-export type RejectPaymentMutationFn = ApolloReactCommon.MutationFunction<RejectPaymentMutation, RejectPaymentMutationVariables>;
+export type RejectPaymentMutationFn = ApolloReactCommon.MutationTuple<RejectPaymentMutation, RejectPaymentMutationVariables>[0];
 export function useRejectPaymentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RejectPaymentMutation, RejectPaymentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<RejectPaymentMutation, RejectPaymentMutationVariables>(RejectPaymentDocument, options);
       }
 export type RejectPaymentMutationHookResult = ReturnType<typeof useRejectPaymentMutation>;
 export type RejectPaymentMutationResult = ApolloReactCommon.MutationResult<RejectPaymentMutation>;
-export type RejectPaymentMutationOptions = ApolloReactCommon.BaseMutationOptions<RejectPaymentMutation, RejectPaymentMutationVariables>;
+export type RejectPaymentMutationOptions = ApolloReactCommon.MutationHookOptions<RejectPaymentMutation, RejectPaymentMutationVariables>;
 export const UpdateSettingDocument = gql`
     mutation UpdateSetting($updateSettingInput: UpdateSettingInput!) {
   updateSetting(updateSettingInput: $updateSettingInput) {
@@ -2620,14 +2620,14 @@ export const UpdateSettingDocument = gql`
   }
 }
     `;
-export type UpdateSettingMutationFn = ApolloReactCommon.MutationFunction<UpdateSettingMutation, UpdateSettingMutationVariables>;
+export type UpdateSettingMutationFn = ApolloReactCommon.MutationTuple<UpdateSettingMutation, UpdateSettingMutationVariables>[0];
 export function useUpdateSettingMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSettingMutation, UpdateSettingMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UpdateSettingMutation, UpdateSettingMutationVariables>(UpdateSettingDocument, options);
       }
 export type UpdateSettingMutationHookResult = ReturnType<typeof useUpdateSettingMutation>;
 export type UpdateSettingMutationResult = ApolloReactCommon.MutationResult<UpdateSettingMutation>;
-export type UpdateSettingMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSettingMutation, UpdateSettingMutationVariables>;
+export type UpdateSettingMutationOptions = ApolloReactCommon.MutationHookOptions<UpdateSettingMutation, UpdateSettingMutationVariables>;
 export const CreateSettingDocument = gql`
     mutation CreateSetting($createSettingInput: CreateSettingInput!) {
   createSetting(createSettingInput: $createSettingInput) {
@@ -2643,14 +2643,14 @@ export const CreateSettingDocument = gql`
   }
 }
     `;
-export type CreateSettingMutationFn = ApolloReactCommon.MutationFunction<CreateSettingMutation, CreateSettingMutationVariables>;
+export type CreateSettingMutationFn = ApolloReactCommon.MutationTuple<CreateSettingMutation, CreateSettingMutationVariables>[0];
 export function useCreateSettingMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSettingMutation, CreateSettingMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<CreateSettingMutation, CreateSettingMutationVariables>(CreateSettingDocument, options);
       }
 export type CreateSettingMutationHookResult = ReturnType<typeof useCreateSettingMutation>;
 export type CreateSettingMutationResult = ApolloReactCommon.MutationResult<CreateSettingMutation>;
-export type CreateSettingMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSettingMutation, CreateSettingMutationVariables>;
+export type CreateSettingMutationOptions = ApolloReactCommon.MutationHookOptions<CreateSettingMutation, CreateSettingMutationVariables>;
 export const DeleteSettingDocument = gql`
     mutation DeleteSetting($key: String!) {
   deleteSetting(key: $key) {
@@ -2659,14 +2659,14 @@ export const DeleteSettingDocument = gql`
   }
 }
     `;
-export type DeleteSettingMutationFn = ApolloReactCommon.MutationFunction<DeleteSettingMutation, DeleteSettingMutationVariables>;
+export type DeleteSettingMutationFn = ApolloReactCommon.MutationTuple<DeleteSettingMutation, DeleteSettingMutationVariables>[0];
 export function useDeleteSettingMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSettingMutation, DeleteSettingMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeleteSettingMutation, DeleteSettingMutationVariables>(DeleteSettingDocument, options);
       }
 export type DeleteSettingMutationHookResult = ReturnType<typeof useDeleteSettingMutation>;
 export type DeleteSettingMutationResult = ApolloReactCommon.MutationResult<DeleteSettingMutation>;
-export type DeleteSettingMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSettingMutation, DeleteSettingMutationVariables>;
+export type DeleteSettingMutationOptions = ApolloReactCommon.MutationHookOptions<DeleteSettingMutation, DeleteSettingMutationVariables>;
 export const DeactivateUserDocument = gql`
     mutation DeactivateUser($id: String!) {
   deactivateUser(id: $id) {
@@ -2675,92 +2675,92 @@ export const DeactivateUserDocument = gql`
   }
 }
     `;
-export type DeactivateUserMutationFn = ApolloReactCommon.MutationFunction<DeactivateUserMutation, DeactivateUserMutationVariables>;
+export type DeactivateUserMutationFn = ApolloReactCommon.MutationTuple<DeactivateUserMutation, DeactivateUserMutationVariables>[0];
 export function useDeactivateUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeactivateUserMutation, DeactivateUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeactivateUserMutation, DeactivateUserMutationVariables>(DeactivateUserDocument, options);
       }
 export type DeactivateUserMutationHookResult = ReturnType<typeof useDeactivateUserMutation>;
 export type DeactivateUserMutationResult = ApolloReactCommon.MutationResult<DeactivateUserMutation>;
-export type DeactivateUserMutationOptions = ApolloReactCommon.BaseMutationOptions<DeactivateUserMutation, DeactivateUserMutationVariables>;
+export type DeactivateUserMutationOptions = ApolloReactCommon.MutationHookOptions<DeactivateUserMutation, DeactivateUserMutationVariables>;
 export const TrackPropertyViewDocument = gql`
     mutation TrackPropertyView($propertyId: String!, $sessionId: String) {
   trackPropertyView(propertyId: $propertyId, sessionId: $sessionId)
 }
     `;
-export type TrackPropertyViewMutationFn = ApolloReactCommon.MutationFunction<TrackPropertyViewMutation, TrackPropertyViewMutationVariables>;
+export type TrackPropertyViewMutationFn = ApolloReactCommon.MutationTuple<TrackPropertyViewMutation, TrackPropertyViewMutationVariables>[0];
 export function useTrackPropertyViewMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TrackPropertyViewMutation, TrackPropertyViewMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<TrackPropertyViewMutation, TrackPropertyViewMutationVariables>(TrackPropertyViewDocument, options);
       }
 export type TrackPropertyViewMutationHookResult = ReturnType<typeof useTrackPropertyViewMutation>;
 export type TrackPropertyViewMutationResult = ApolloReactCommon.MutationResult<TrackPropertyViewMutation>;
-export type TrackPropertyViewMutationOptions = ApolloReactCommon.BaseMutationOptions<TrackPropertyViewMutation, TrackPropertyViewMutationVariables>;
+export type TrackPropertyViewMutationOptions = ApolloReactCommon.MutationHookOptions<TrackPropertyViewMutation, TrackPropertyViewMutationVariables>;
 export const TrackPropertyClickDocument = gql`
     mutation TrackPropertyClick($propertyId: String!) {
   trackPropertyClick(propertyId: $propertyId)
 }
     `;
-export type TrackPropertyClickMutationFn = ApolloReactCommon.MutationFunction<TrackPropertyClickMutation, TrackPropertyClickMutationVariables>;
+export type TrackPropertyClickMutationFn = ApolloReactCommon.MutationTuple<TrackPropertyClickMutation, TrackPropertyClickMutationVariables>[0];
 export function useTrackPropertyClickMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TrackPropertyClickMutation, TrackPropertyClickMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<TrackPropertyClickMutation, TrackPropertyClickMutationVariables>(TrackPropertyClickDocument, options);
       }
 export type TrackPropertyClickMutationHookResult = ReturnType<typeof useTrackPropertyClickMutation>;
 export type TrackPropertyClickMutationResult = ApolloReactCommon.MutationResult<TrackPropertyClickMutation>;
-export type TrackPropertyClickMutationOptions = ApolloReactCommon.BaseMutationOptions<TrackPropertyClickMutation, TrackPropertyClickMutationVariables>;
+export type TrackPropertyClickMutationOptions = ApolloReactCommon.MutationHookOptions<TrackPropertyClickMutation, TrackPropertyClickMutationVariables>;
 export const TrackPhoneClickDocument = gql`
     mutation TrackPhoneClick($propertyId: String!, $sessionId: String) {
   trackPhoneClick(propertyId: $propertyId, sessionId: $sessionId)
 }
     `;
-export type TrackPhoneClickMutationFn = ApolloReactCommon.MutationFunction<TrackPhoneClickMutation, TrackPhoneClickMutationVariables>;
+export type TrackPhoneClickMutationFn = ApolloReactCommon.MutationTuple<TrackPhoneClickMutation, TrackPhoneClickMutationVariables>[0];
 export function useTrackPhoneClickMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TrackPhoneClickMutation, TrackPhoneClickMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<TrackPhoneClickMutation, TrackPhoneClickMutationVariables>(TrackPhoneClickDocument, options);
       }
 export type TrackPhoneClickMutationHookResult = ReturnType<typeof useTrackPhoneClickMutation>;
 export type TrackPhoneClickMutationResult = ApolloReactCommon.MutationResult<TrackPhoneClickMutation>;
-export type TrackPhoneClickMutationOptions = ApolloReactCommon.BaseMutationOptions<TrackPhoneClickMutation, TrackPhoneClickMutationVariables>;
+export type TrackPhoneClickMutationOptions = ApolloReactCommon.MutationHookOptions<TrackPhoneClickMutation, TrackPhoneClickMutationVariables>;
 export const TrackEmailClickDocument = gql`
     mutation TrackEmailClick($propertyId: String!, $sessionId: String) {
   trackEmailClick(propertyId: $propertyId, sessionId: $sessionId)
 }
     `;
-export type TrackEmailClickMutationFn = ApolloReactCommon.MutationFunction<TrackEmailClickMutation, TrackEmailClickMutationVariables>;
+export type TrackEmailClickMutationFn = ApolloReactCommon.MutationTuple<TrackEmailClickMutation, TrackEmailClickMutationVariables>[0];
 export function useTrackEmailClickMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TrackEmailClickMutation, TrackEmailClickMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<TrackEmailClickMutation, TrackEmailClickMutationVariables>(TrackEmailClickDocument, options);
       }
 export type TrackEmailClickMutationHookResult = ReturnType<typeof useTrackEmailClickMutation>;
 export type TrackEmailClickMutationResult = ApolloReactCommon.MutationResult<TrackEmailClickMutation>;
-export type TrackEmailClickMutationOptions = ApolloReactCommon.BaseMutationOptions<TrackEmailClickMutation, TrackEmailClickMutationVariables>;
+export type TrackEmailClickMutationOptions = ApolloReactCommon.MutationHookOptions<TrackEmailClickMutation, TrackEmailClickMutationVariables>;
 export const TrackWhatsAppClickDocument = gql`
     mutation TrackWhatsAppClick($propertyId: String!, $userId: String) {
   trackWhatsAppClick(propertyId: $propertyId, userId: $userId)
 }
     `;
-export type TrackWhatsAppClickMutationFn = ApolloReactCommon.MutationFunction<TrackWhatsAppClickMutation, TrackWhatsAppClickMutationVariables>;
+export type TrackWhatsAppClickMutationFn = ApolloReactCommon.MutationTuple<TrackWhatsAppClickMutation, TrackWhatsAppClickMutationVariables>[0];
 export function useTrackWhatsAppClickMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TrackWhatsAppClickMutation, TrackWhatsAppClickMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<TrackWhatsAppClickMutation, TrackWhatsAppClickMutationVariables>(TrackWhatsAppClickDocument, options);
       }
 export type TrackWhatsAppClickMutationHookResult = ReturnType<typeof useTrackWhatsAppClickMutation>;
 export type TrackWhatsAppClickMutationResult = ApolloReactCommon.MutationResult<TrackWhatsAppClickMutation>;
-export type TrackWhatsAppClickMutationOptions = ApolloReactCommon.BaseMutationOptions<TrackWhatsAppClickMutation, TrackWhatsAppClickMutationVariables>;
+export type TrackWhatsAppClickMutationOptions = ApolloReactCommon.MutationHookOptions<TrackWhatsAppClickMutation, TrackWhatsAppClickMutationVariables>;
 export const TrackSearchDocument = gql`
     mutation TrackSearch($query: String!, $userId: String) {
   trackSearch(query: $query, userId: $userId)
 }
     `;
-export type TrackSearchMutationFn = ApolloReactCommon.MutationFunction<TrackSearchMutation, TrackSearchMutationVariables>;
+export type TrackSearchMutationFn = ApolloReactCommon.MutationTuple<TrackSearchMutation, TrackSearchMutationVariables>[0];
 export function useTrackSearchMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TrackSearchMutation, TrackSearchMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<TrackSearchMutation, TrackSearchMutationVariables>(TrackSearchDocument, options);
       }
 export type TrackSearchMutationHookResult = ReturnType<typeof useTrackSearchMutation>;
 export type TrackSearchMutationResult = ApolloReactCommon.MutationResult<TrackSearchMutation>;
-export type TrackSearchMutationOptions = ApolloReactCommon.BaseMutationOptions<TrackSearchMutation, TrackSearchMutationVariables>;
+export type TrackSearchMutationOptions = ApolloReactCommon.MutationHookOptions<TrackSearchMutation, TrackSearchMutationVariables>;
 export const SaveComparisonDocument = gql`
     mutation SaveComparison($input: SaveComparisonInput!) {
   saveComparison(input: $input) {
@@ -2770,27 +2770,27 @@ export const SaveComparisonDocument = gql`
   }
 }
     `;
-export type SaveComparisonMutationFn = ApolloReactCommon.MutationFunction<SaveComparisonMutation, SaveComparisonMutationVariables>;
+export type SaveComparisonMutationFn = ApolloReactCommon.MutationTuple<SaveComparisonMutation, SaveComparisonMutationVariables>[0];
 export function useSaveComparisonMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SaveComparisonMutation, SaveComparisonMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<SaveComparisonMutation, SaveComparisonMutationVariables>(SaveComparisonDocument, options);
       }
 export type SaveComparisonMutationHookResult = ReturnType<typeof useSaveComparisonMutation>;
 export type SaveComparisonMutationResult = ApolloReactCommon.MutationResult<SaveComparisonMutation>;
-export type SaveComparisonMutationOptions = ApolloReactCommon.BaseMutationOptions<SaveComparisonMutation, SaveComparisonMutationVariables>;
+export type SaveComparisonMutationOptions = ApolloReactCommon.MutationHookOptions<SaveComparisonMutation, SaveComparisonMutationVariables>;
 export const DeleteComparisonDocument = gql`
     mutation DeleteComparison($id: String!) {
   deleteComparison(id: $id)
 }
     `;
-export type DeleteComparisonMutationFn = ApolloReactCommon.MutationFunction<DeleteComparisonMutation, DeleteComparisonMutationVariables>;
+export type DeleteComparisonMutationFn = ApolloReactCommon.MutationTuple<DeleteComparisonMutation, DeleteComparisonMutationVariables>[0];
 export function useDeleteComparisonMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteComparisonMutation, DeleteComparisonMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeleteComparisonMutation, DeleteComparisonMutationVariables>(DeleteComparisonDocument, options);
       }
 export type DeleteComparisonMutationHookResult = ReturnType<typeof useDeleteComparisonMutation>;
 export type DeleteComparisonMutationResult = ApolloReactCommon.MutationResult<DeleteComparisonMutation>;
-export type DeleteComparisonMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteComparisonMutation, DeleteComparisonMutationVariables>;
+export type DeleteComparisonMutationOptions = ApolloReactCommon.MutationHookOptions<DeleteComparisonMutation, DeleteComparisonMutationVariables>;
 export const AddFavoriteDocument = gql`
     mutation AddFavorite($input: AddFavoriteInput!) {
   addFavorite(input: $input) {
@@ -2802,27 +2802,27 @@ export const AddFavoriteDocument = gql`
   }
 }
     `;
-export type AddFavoriteMutationFn = ApolloReactCommon.MutationFunction<AddFavoriteMutation, AddFavoriteMutationVariables>;
+export type AddFavoriteMutationFn = ApolloReactCommon.MutationTuple<AddFavoriteMutation, AddFavoriteMutationVariables>[0];
 export function useAddFavoriteMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddFavoriteMutation, AddFavoriteMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<AddFavoriteMutation, AddFavoriteMutationVariables>(AddFavoriteDocument, options);
       }
 export type AddFavoriteMutationHookResult = ReturnType<typeof useAddFavoriteMutation>;
 export type AddFavoriteMutationResult = ApolloReactCommon.MutationResult<AddFavoriteMutation>;
-export type AddFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<AddFavoriteMutation, AddFavoriteMutationVariables>;
+export type AddFavoriteMutationOptions = ApolloReactCommon.MutationHookOptions<AddFavoriteMutation, AddFavoriteMutationVariables>;
 export const RemoveFavoriteDocument = gql`
     mutation RemoveFavorite($propertyId: String!) {
   removeFavorite(propertyId: $propertyId)
 }
     `;
-export type RemoveFavoriteMutationFn = ApolloReactCommon.MutationFunction<RemoveFavoriteMutation, RemoveFavoriteMutationVariables>;
+export type RemoveFavoriteMutationFn = ApolloReactCommon.MutationTuple<RemoveFavoriteMutation, RemoveFavoriteMutationVariables>[0];
 export function useRemoveFavoriteMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RemoveFavoriteMutation, RemoveFavoriteMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<RemoveFavoriteMutation, RemoveFavoriteMutationVariables>(RemoveFavoriteDocument, options);
       }
 export type RemoveFavoriteMutationHookResult = ReturnType<typeof useRemoveFavoriteMutation>;
 export type RemoveFavoriteMutationResult = ApolloReactCommon.MutationResult<RemoveFavoriteMutation>;
-export type RemoveFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<RemoveFavoriteMutation, RemoveFavoriteMutationVariables>;
+export type RemoveFavoriteMutationOptions = ApolloReactCommon.MutationHookOptions<RemoveFavoriteMutation, RemoveFavoriteMutationVariables>;
 export const UpdateFavoriteDocument = gql`
     mutation UpdateFavorite($propertyId: String!, $priceAlertEnabled: Boolean, $notes: String) {
   updateFavorite(
@@ -2838,14 +2838,14 @@ export const UpdateFavoriteDocument = gql`
   }
 }
     `;
-export type UpdateFavoriteMutationFn = ApolloReactCommon.MutationFunction<UpdateFavoriteMutation, UpdateFavoriteMutationVariables>;
+export type UpdateFavoriteMutationFn = ApolloReactCommon.MutationTuple<UpdateFavoriteMutation, UpdateFavoriteMutationVariables>[0];
 export function useUpdateFavoriteMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateFavoriteMutation, UpdateFavoriteMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UpdateFavoriteMutation, UpdateFavoriteMutationVariables>(UpdateFavoriteDocument, options);
       }
 export type UpdateFavoriteMutationHookResult = ReturnType<typeof useUpdateFavoriteMutation>;
 export type UpdateFavoriteMutationResult = ApolloReactCommon.MutationResult<UpdateFavoriteMutation>;
-export type UpdateFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateFavoriteMutation, UpdateFavoriteMutationVariables>;
+export type UpdateFavoriteMutationOptions = ApolloReactCommon.MutationHookOptions<UpdateFavoriteMutation, UpdateFavoriteMutationVariables>;
 export const SendMessageDocument = gql`
     mutation SendMessage($input: SendMessageInput!) {
   sendMessage(input: $input) {
@@ -2860,40 +2860,40 @@ export const SendMessageDocument = gql`
   }
 }
     `;
-export type SendMessageMutationFn = ApolloReactCommon.MutationFunction<SendMessageMutation, SendMessageMutationVariables>;
+export type SendMessageMutationFn = ApolloReactCommon.MutationTuple<SendMessageMutation, SendMessageMutationVariables>[0];
 export function useSendMessageMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SendMessageMutation, SendMessageMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<SendMessageMutation, SendMessageMutationVariables>(SendMessageDocument, options);
       }
 export type SendMessageMutationHookResult = ReturnType<typeof useSendMessageMutation>;
 export type SendMessageMutationResult = ApolloReactCommon.MutationResult<SendMessageMutation>;
-export type SendMessageMutationOptions = ApolloReactCommon.BaseMutationOptions<SendMessageMutation, SendMessageMutationVariables>;
+export type SendMessageMutationOptions = ApolloReactCommon.MutationHookOptions<SendMessageMutation, SendMessageMutationVariables>;
 export const MarkConversationAsReadDocument = gql`
     mutation MarkConversationAsRead($conversationId: String!) {
   markConversationAsRead(conversationId: $conversationId)
 }
     `;
-export type MarkConversationAsReadMutationFn = ApolloReactCommon.MutationFunction<MarkConversationAsReadMutation, MarkConversationAsReadMutationVariables>;
+export type MarkConversationAsReadMutationFn = ApolloReactCommon.MutationTuple<MarkConversationAsReadMutation, MarkConversationAsReadMutationVariables>[0];
 export function useMarkConversationAsReadMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<MarkConversationAsReadMutation, MarkConversationAsReadMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<MarkConversationAsReadMutation, MarkConversationAsReadMutationVariables>(MarkConversationAsReadDocument, options);
       }
 export type MarkConversationAsReadMutationHookResult = ReturnType<typeof useMarkConversationAsReadMutation>;
 export type MarkConversationAsReadMutationResult = ApolloReactCommon.MutationResult<MarkConversationAsReadMutation>;
-export type MarkConversationAsReadMutationOptions = ApolloReactCommon.BaseMutationOptions<MarkConversationAsReadMutation, MarkConversationAsReadMutationVariables>;
+export type MarkConversationAsReadMutationOptions = ApolloReactCommon.MutationHookOptions<MarkConversationAsReadMutation, MarkConversationAsReadMutationVariables>;
 export const DeleteMessageDocument = gql`
     mutation DeleteMessage($messageId: String!) {
   deleteMessage(messageId: $messageId)
 }
     `;
-export type DeleteMessageMutationFn = ApolloReactCommon.MutationFunction<DeleteMessageMutation, DeleteMessageMutationVariables>;
+export type DeleteMessageMutationFn = ApolloReactCommon.MutationTuple<DeleteMessageMutation, DeleteMessageMutationVariables>[0];
 export function useDeleteMessageMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteMessageMutation, DeleteMessageMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeleteMessageMutation, DeleteMessageMutationVariables>(DeleteMessageDocument, options);
       }
 export type DeleteMessageMutationHookResult = ReturnType<typeof useDeleteMessageMutation>;
 export type DeleteMessageMutationResult = ApolloReactCommon.MutationResult<DeleteMessageMutation>;
-export type DeleteMessageMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteMessageMutation, DeleteMessageMutationVariables>;
+export type DeleteMessageMutationOptions = ApolloReactCommon.MutationHookOptions<DeleteMessageMutation, DeleteMessageMutationVariables>;
 export const BlockUserDocument = gql`
     mutation BlockUser($blockedId: String!, $reason: String) {
   blockUser(blockedId: $blockedId, reason: $reason) {
@@ -2905,27 +2905,27 @@ export const BlockUserDocument = gql`
   }
 }
     `;
-export type BlockUserMutationFn = ApolloReactCommon.MutationFunction<BlockUserMutation, BlockUserMutationVariables>;
+export type BlockUserMutationFn = ApolloReactCommon.MutationTuple<BlockUserMutation, BlockUserMutationVariables>[0];
 export function useBlockUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<BlockUserMutation, BlockUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<BlockUserMutation, BlockUserMutationVariables>(BlockUserDocument, options);
       }
 export type BlockUserMutationHookResult = ReturnType<typeof useBlockUserMutation>;
 export type BlockUserMutationResult = ApolloReactCommon.MutationResult<BlockUserMutation>;
-export type BlockUserMutationOptions = ApolloReactCommon.BaseMutationOptions<BlockUserMutation, BlockUserMutationVariables>;
+export type BlockUserMutationOptions = ApolloReactCommon.MutationHookOptions<BlockUserMutation, BlockUserMutationVariables>;
 export const UnblockUserDocument = gql`
     mutation UnblockUser($blockedId: String!) {
   unblockUser(blockedId: $blockedId)
 }
     `;
-export type UnblockUserMutationFn = ApolloReactCommon.MutationFunction<UnblockUserMutation, UnblockUserMutationVariables>;
+export type UnblockUserMutationFn = ApolloReactCommon.MutationTuple<UnblockUserMutation, UnblockUserMutationVariables>[0];
 export function useUnblockUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UnblockUserMutation, UnblockUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UnblockUserMutation, UnblockUserMutationVariables>(UnblockUserDocument, options);
       }
 export type UnblockUserMutationHookResult = ReturnType<typeof useUnblockUserMutation>;
 export type UnblockUserMutationResult = ApolloReactCommon.MutationResult<UnblockUserMutation>;
-export type UnblockUserMutationOptions = ApolloReactCommon.BaseMutationOptions<UnblockUserMutation, UnblockUserMutationVariables>;
+export type UnblockUserMutationOptions = ApolloReactCommon.MutationHookOptions<UnblockUserMutation, UnblockUserMutationVariables>;
 export const ReportMessageDocument = gql`
     mutation ReportMessage($messageId: String!, $reason: String!, $details: String) {
   reportMessage(messageId: $messageId, reason: $reason, details: $details) {
@@ -2939,14 +2939,14 @@ export const ReportMessageDocument = gql`
   }
 }
     `;
-export type ReportMessageMutationFn = ApolloReactCommon.MutationFunction<ReportMessageMutation, ReportMessageMutationVariables>;
+export type ReportMessageMutationFn = ApolloReactCommon.MutationTuple<ReportMessageMutation, ReportMessageMutationVariables>[0];
 export function useReportMessageMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ReportMessageMutation, ReportMessageMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ReportMessageMutation, ReportMessageMutationVariables>(ReportMessageDocument, options);
       }
 export type ReportMessageMutationHookResult = ReturnType<typeof useReportMessageMutation>;
 export type ReportMessageMutationResult = ApolloReactCommon.MutationResult<ReportMessageMutation>;
-export type ReportMessageMutationOptions = ApolloReactCommon.BaseMutationOptions<ReportMessageMutation, ReportMessageMutationVariables>;
+export type ReportMessageMutationOptions = ApolloReactCommon.MutationHookOptions<ReportMessageMutation, ReportMessageMutationVariables>;
 export const MarkNotificationAsReadDocument = gql`
     mutation MarkNotificationAsRead($id: String!) {
   markNotificationAsRead(id: $id) {
@@ -2956,27 +2956,27 @@ export const MarkNotificationAsReadDocument = gql`
   }
 }
     `;
-export type MarkNotificationAsReadMutationFn = ApolloReactCommon.MutationFunction<MarkNotificationAsReadMutation, MarkNotificationAsReadMutationVariables>;
+export type MarkNotificationAsReadMutationFn = ApolloReactCommon.MutationTuple<MarkNotificationAsReadMutation, MarkNotificationAsReadMutationVariables>[0];
 export function useMarkNotificationAsReadMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<MarkNotificationAsReadMutation, MarkNotificationAsReadMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<MarkNotificationAsReadMutation, MarkNotificationAsReadMutationVariables>(MarkNotificationAsReadDocument, options);
       }
 export type MarkNotificationAsReadMutationHookResult = ReturnType<typeof useMarkNotificationAsReadMutation>;
 export type MarkNotificationAsReadMutationResult = ApolloReactCommon.MutationResult<MarkNotificationAsReadMutation>;
-export type MarkNotificationAsReadMutationOptions = ApolloReactCommon.BaseMutationOptions<MarkNotificationAsReadMutation, MarkNotificationAsReadMutationVariables>;
+export type MarkNotificationAsReadMutationOptions = ApolloReactCommon.MutationHookOptions<MarkNotificationAsReadMutation, MarkNotificationAsReadMutationVariables>;
 export const MarkAllNotificationsAsReadDocument = gql`
     mutation MarkAllNotificationsAsRead {
   markAllNotificationsAsRead
 }
     `;
-export type MarkAllNotificationsAsReadMutationFn = ApolloReactCommon.MutationFunction<MarkAllNotificationsAsReadMutation, MarkAllNotificationsAsReadMutationVariables>;
+export type MarkAllNotificationsAsReadMutationFn = ApolloReactCommon.MutationTuple<MarkAllNotificationsAsReadMutation, MarkAllNotificationsAsReadMutationVariables>[0];
 export function useMarkAllNotificationsAsReadMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<MarkAllNotificationsAsReadMutation, MarkAllNotificationsAsReadMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<MarkAllNotificationsAsReadMutation, MarkAllNotificationsAsReadMutationVariables>(MarkAllNotificationsAsReadDocument, options);
       }
 export type MarkAllNotificationsAsReadMutationHookResult = ReturnType<typeof useMarkAllNotificationsAsReadMutation>;
 export type MarkAllNotificationsAsReadMutationResult = ApolloReactCommon.MutationResult<MarkAllNotificationsAsReadMutation>;
-export type MarkAllNotificationsAsReadMutationOptions = ApolloReactCommon.BaseMutationOptions<MarkAllNotificationsAsReadMutation, MarkAllNotificationsAsReadMutationVariables>;
+export type MarkAllNotificationsAsReadMutationOptions = ApolloReactCommon.MutationHookOptions<MarkAllNotificationsAsReadMutation, MarkAllNotificationsAsReadMutationVariables>;
 export const DeleteNotificationDocument = gql`
     mutation DeleteNotification($id: String!) {
   deleteNotification(id: $id) {
@@ -2984,27 +2984,27 @@ export const DeleteNotificationDocument = gql`
   }
 }
     `;
-export type DeleteNotificationMutationFn = ApolloReactCommon.MutationFunction<DeleteNotificationMutation, DeleteNotificationMutationVariables>;
+export type DeleteNotificationMutationFn = ApolloReactCommon.MutationTuple<DeleteNotificationMutation, DeleteNotificationMutationVariables>[0];
 export function useDeleteNotificationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteNotificationMutation, DeleteNotificationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeleteNotificationMutation, DeleteNotificationMutationVariables>(DeleteNotificationDocument, options);
       }
 export type DeleteNotificationMutationHookResult = ReturnType<typeof useDeleteNotificationMutation>;
 export type DeleteNotificationMutationResult = ApolloReactCommon.MutationResult<DeleteNotificationMutation>;
-export type DeleteNotificationMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteNotificationMutation, DeleteNotificationMutationVariables>;
+export type DeleteNotificationMutationOptions = ApolloReactCommon.MutationHookOptions<DeleteNotificationMutation, DeleteNotificationMutationVariables>;
 export const GeneratePropertyFlyerDocument = gql`
     mutation GeneratePropertyFlyer($propertyId: String!) {
   generatePropertyFlyer(propertyId: $propertyId)
 }
     `;
-export type GeneratePropertyFlyerMutationFn = ApolloReactCommon.MutationFunction<GeneratePropertyFlyerMutation, GeneratePropertyFlyerMutationVariables>;
+export type GeneratePropertyFlyerMutationFn = ApolloReactCommon.MutationTuple<GeneratePropertyFlyerMutation, GeneratePropertyFlyerMutationVariables>[0];
 export function useGeneratePropertyFlyerMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<GeneratePropertyFlyerMutation, GeneratePropertyFlyerMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<GeneratePropertyFlyerMutation, GeneratePropertyFlyerMutationVariables>(GeneratePropertyFlyerDocument, options);
       }
 export type GeneratePropertyFlyerMutationHookResult = ReturnType<typeof useGeneratePropertyFlyerMutation>;
 export type GeneratePropertyFlyerMutationResult = ApolloReactCommon.MutationResult<GeneratePropertyFlyerMutation>;
-export type GeneratePropertyFlyerMutationOptions = ApolloReactCommon.BaseMutationOptions<GeneratePropertyFlyerMutation, GeneratePropertyFlyerMutationVariables>;
+export type GeneratePropertyFlyerMutationOptions = ApolloReactCommon.MutationHookOptions<GeneratePropertyFlyerMutation, GeneratePropertyFlyerMutationVariables>;
 export const DeletePropertyDocument = gql`
     mutation DeleteProperty($id: String!) {
   deleteProperty(id: $id) {
@@ -3013,14 +3013,14 @@ export const DeletePropertyDocument = gql`
   }
 }
     `;
-export type DeletePropertyMutationFn = ApolloReactCommon.MutationFunction<DeletePropertyMutation, DeletePropertyMutationVariables>;
+export type DeletePropertyMutationFn = ApolloReactCommon.MutationTuple<DeletePropertyMutation, DeletePropertyMutationVariables>[0];
 export function useDeletePropertyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeletePropertyMutation, DeletePropertyMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeletePropertyMutation, DeletePropertyMutationVariables>(DeletePropertyDocument, options);
       }
 export type DeletePropertyMutationHookResult = ReturnType<typeof useDeletePropertyMutation>;
 export type DeletePropertyMutationResult = ApolloReactCommon.MutationResult<DeletePropertyMutation>;
-export type DeletePropertyMutationOptions = ApolloReactCommon.BaseMutationOptions<DeletePropertyMutation, DeletePropertyMutationVariables>;
+export type DeletePropertyMutationOptions = ApolloReactCommon.MutationHookOptions<DeletePropertyMutation, DeletePropertyMutationVariables>;
 export const UpdatePropertyDocument = gql`
     mutation UpdateProperty($id: String!, $input: UpdatePropertyInput!) {
   updateProperty(id: $id, updatePropertyInput: $input) {
@@ -3057,14 +3057,14 @@ export const UpdatePropertyDocument = gql`
   }
 }
     `;
-export type UpdatePropertyMutationFn = ApolloReactCommon.MutationFunction<UpdatePropertyMutation, UpdatePropertyMutationVariables>;
+export type UpdatePropertyMutationFn = ApolloReactCommon.MutationTuple<UpdatePropertyMutation, UpdatePropertyMutationVariables>[0];
 export function useUpdatePropertyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdatePropertyMutation, UpdatePropertyMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UpdatePropertyMutation, UpdatePropertyMutationVariables>(UpdatePropertyDocument, options);
       }
 export type UpdatePropertyMutationHookResult = ReturnType<typeof useUpdatePropertyMutation>;
 export type UpdatePropertyMutationResult = ApolloReactCommon.MutationResult<UpdatePropertyMutation>;
-export type UpdatePropertyMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdatePropertyMutation, UpdatePropertyMutationVariables>;
+export type UpdatePropertyMutationOptions = ApolloReactCommon.MutationHookOptions<UpdatePropertyMutation, UpdatePropertyMutationVariables>;
 export const CreateSavedSearchDocument = gql`
     mutation CreateSavedSearch($input: CreateSavedSearchInput!) {
   createSavedSearch(input: $input) {
@@ -3084,14 +3084,14 @@ export const CreateSavedSearchDocument = gql`
   }
 }
     `;
-export type CreateSavedSearchMutationFn = ApolloReactCommon.MutationFunction<CreateSavedSearchMutation, CreateSavedSearchMutationVariables>;
+export type CreateSavedSearchMutationFn = ApolloReactCommon.MutationTuple<CreateSavedSearchMutation, CreateSavedSearchMutationVariables>[0];
 export function useCreateSavedSearchMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSavedSearchMutation, CreateSavedSearchMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<CreateSavedSearchMutation, CreateSavedSearchMutationVariables>(CreateSavedSearchDocument, options);
       }
 export type CreateSavedSearchMutationHookResult = ReturnType<typeof useCreateSavedSearchMutation>;
 export type CreateSavedSearchMutationResult = ApolloReactCommon.MutationResult<CreateSavedSearchMutation>;
-export type CreateSavedSearchMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSavedSearchMutation, CreateSavedSearchMutationVariables>;
+export type CreateSavedSearchMutationOptions = ApolloReactCommon.MutationHookOptions<CreateSavedSearchMutation, CreateSavedSearchMutationVariables>;
 export const UpdateSavedSearchDocument = gql`
     mutation UpdateSavedSearch($id: String!, $input: UpdateSavedSearchInput!) {
   updateSavedSearch(id: $id, input: $input) {
@@ -3102,27 +3102,27 @@ export const UpdateSavedSearchDocument = gql`
   }
 }
     `;
-export type UpdateSavedSearchMutationFn = ApolloReactCommon.MutationFunction<UpdateSavedSearchMutation, UpdateSavedSearchMutationVariables>;
+export type UpdateSavedSearchMutationFn = ApolloReactCommon.MutationTuple<UpdateSavedSearchMutation, UpdateSavedSearchMutationVariables>[0];
 export function useUpdateSavedSearchMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSavedSearchMutation, UpdateSavedSearchMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UpdateSavedSearchMutation, UpdateSavedSearchMutationVariables>(UpdateSavedSearchDocument, options);
       }
 export type UpdateSavedSearchMutationHookResult = ReturnType<typeof useUpdateSavedSearchMutation>;
 export type UpdateSavedSearchMutationResult = ApolloReactCommon.MutationResult<UpdateSavedSearchMutation>;
-export type UpdateSavedSearchMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSavedSearchMutation, UpdateSavedSearchMutationVariables>;
+export type UpdateSavedSearchMutationOptions = ApolloReactCommon.MutationHookOptions<UpdateSavedSearchMutation, UpdateSavedSearchMutationVariables>;
 export const DeleteSavedSearchDocument = gql`
     mutation DeleteSavedSearch($id: String!) {
   deleteSavedSearch(id: $id)
 }
     `;
-export type DeleteSavedSearchMutationFn = ApolloReactCommon.MutationFunction<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>;
+export type DeleteSavedSearchMutationFn = ApolloReactCommon.MutationTuple<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>[0];
 export function useDeleteSavedSearchMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>(DeleteSavedSearchDocument, options);
       }
 export type DeleteSavedSearchMutationHookResult = ReturnType<typeof useDeleteSavedSearchMutation>;
 export type DeleteSavedSearchMutationResult = ApolloReactCommon.MutationResult<DeleteSavedSearchMutation>;
-export type DeleteSavedSearchMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>;
+export type DeleteSavedSearchMutationOptions = ApolloReactCommon.MutationHookOptions<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>;
 export const ToggleSavedSearchAlertsDocument = gql`
     mutation ToggleSavedSearchAlerts($id: String!, $enabled: Boolean!) {
   toggleSavedSearchAlerts(id: $id, enabled: $enabled) {
@@ -3132,14 +3132,14 @@ export const ToggleSavedSearchAlertsDocument = gql`
   }
 }
     `;
-export type ToggleSavedSearchAlertsMutationFn = ApolloReactCommon.MutationFunction<ToggleSavedSearchAlertsMutation, ToggleSavedSearchAlertsMutationVariables>;
+export type ToggleSavedSearchAlertsMutationFn = ApolloReactCommon.MutationTuple<ToggleSavedSearchAlertsMutation, ToggleSavedSearchAlertsMutationVariables>[0];
 export function useToggleSavedSearchAlertsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ToggleSavedSearchAlertsMutation, ToggleSavedSearchAlertsMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ToggleSavedSearchAlertsMutation, ToggleSavedSearchAlertsMutationVariables>(ToggleSavedSearchAlertsDocument, options);
       }
 export type ToggleSavedSearchAlertsMutationHookResult = ReturnType<typeof useToggleSavedSearchAlertsMutation>;
 export type ToggleSavedSearchAlertsMutationResult = ApolloReactCommon.MutationResult<ToggleSavedSearchAlertsMutation>;
-export type ToggleSavedSearchAlertsMutationOptions = ApolloReactCommon.BaseMutationOptions<ToggleSavedSearchAlertsMutation, ToggleSavedSearchAlertsMutationVariables>;
+export type ToggleSavedSearchAlertsMutationOptions = ApolloReactCommon.MutationHookOptions<ToggleSavedSearchAlertsMutation, ToggleSavedSearchAlertsMutationVariables>;
 export const CancelSubscriptionDocument = gql`
     mutation CancelSubscription($id: String!) {
   cancelSubscription(id: $id) {
@@ -3154,14 +3154,14 @@ export const CancelSubscriptionDocument = gql`
   }
 }
     `;
-export type CancelSubscriptionMutationFn = ApolloReactCommon.MutationFunction<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>;
+export type CancelSubscriptionMutationFn = ApolloReactCommon.MutationTuple<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>[0];
 export function useCancelSubscriptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>(CancelSubscriptionDocument, options);
       }
 export type CancelSubscriptionMutationHookResult = ReturnType<typeof useCancelSubscriptionMutation>;
 export type CancelSubscriptionMutationResult = ApolloReactCommon.MutationResult<CancelSubscriptionMutation>;
-export type CancelSubscriptionMutationOptions = ApolloReactCommon.BaseMutationOptions<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>;
+export type CancelSubscriptionMutationOptions = ApolloReactCommon.MutationHookOptions<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>;
 export const StartFreeTrialDocument = gql`
     mutation StartFreeTrial($durationDays: Float) {
   startFreeTrial(durationDays: $durationDays) {
@@ -3176,14 +3176,14 @@ export const StartFreeTrialDocument = gql`
   }
 }
     `;
-export type StartFreeTrialMutationFn = ApolloReactCommon.MutationFunction<StartFreeTrialMutation, StartFreeTrialMutationVariables>;
+export type StartFreeTrialMutationFn = ApolloReactCommon.MutationTuple<StartFreeTrialMutation, StartFreeTrialMutationVariables>[0];
 export function useStartFreeTrialMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<StartFreeTrialMutation, StartFreeTrialMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<StartFreeTrialMutation, StartFreeTrialMutationVariables>(StartFreeTrialDocument, options);
       }
 export type StartFreeTrialMutationHookResult = ReturnType<typeof useStartFreeTrialMutation>;
 export type StartFreeTrialMutationResult = ApolloReactCommon.MutationResult<StartFreeTrialMutation>;
-export type StartFreeTrialMutationOptions = ApolloReactCommon.BaseMutationOptions<StartFreeTrialMutation, StartFreeTrialMutationVariables>;
+export type StartFreeTrialMutationOptions = ApolloReactCommon.MutationHookOptions<StartFreeTrialMutation, StartFreeTrialMutationVariables>;
 export const AdminUsersDocument = gql`
     query AdminUsers {
   users {
@@ -3474,14 +3474,14 @@ export const LoginDocument = gql`
   }
 }
     `;
-export type LoginMutationFn = ApolloReactCommon.MutationFunction<LoginMutation, LoginMutationVariables>;
+export type LoginMutationFn = ApolloReactCommon.MutationTuple<LoginMutation, LoginMutationVariables>[0];
 export function useLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<LoginMutation, LoginMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<LoginMutation, LoginMutationVariables>(LoginDocument, options);
       }
 export type LoginMutationHookResult = ReturnType<typeof useLoginMutation>;
 export type LoginMutationResult = ApolloReactCommon.MutationResult<LoginMutation>;
-export type LoginMutationOptions = ApolloReactCommon.BaseMutationOptions<LoginMutation, LoginMutationVariables>;
+export type LoginMutationOptions = ApolloReactCommon.MutationHookOptions<LoginMutation, LoginMutationVariables>;
 export const RegisterDocument = gql`
     mutation Register($registerInput: RegisterInput!) {
   register(registerInput: $registerInput) {
@@ -3490,40 +3490,40 @@ export const RegisterDocument = gql`
   }
 }
     `;
-export type RegisterMutationFn = ApolloReactCommon.MutationFunction<RegisterMutation, RegisterMutationVariables>;
+export type RegisterMutationFn = ApolloReactCommon.MutationTuple<RegisterMutation, RegisterMutationVariables>[0];
 export function useRegisterMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RegisterMutation, RegisterMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<RegisterMutation, RegisterMutationVariables>(RegisterDocument, options);
       }
 export type RegisterMutationHookResult = ReturnType<typeof useRegisterMutation>;
 export type RegisterMutationResult = ApolloReactCommon.MutationResult<RegisterMutation>;
-export type RegisterMutationOptions = ApolloReactCommon.BaseMutationOptions<RegisterMutation, RegisterMutationVariables>;
+export type RegisterMutationOptions = ApolloReactCommon.MutationHookOptions<RegisterMutation, RegisterMutationVariables>;
 export const ForgotPasswordDocument = gql`
     mutation ForgotPassword($email: String!) {
   forgotPassword(input: {email: $email})
 }
     `;
-export type ForgotPasswordMutationFn = ApolloReactCommon.MutationFunction<ForgotPasswordMutation, ForgotPasswordMutationVariables>;
+export type ForgotPasswordMutationFn = ApolloReactCommon.MutationTuple<ForgotPasswordMutation, ForgotPasswordMutationVariables>[0];
 export function useForgotPasswordMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ForgotPasswordMutation, ForgotPasswordMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ForgotPasswordMutation, ForgotPasswordMutationVariables>(ForgotPasswordDocument, options);
       }
 export type ForgotPasswordMutationHookResult = ReturnType<typeof useForgotPasswordMutation>;
 export type ForgotPasswordMutationResult = ApolloReactCommon.MutationResult<ForgotPasswordMutation>;
-export type ForgotPasswordMutationOptions = ApolloReactCommon.BaseMutationOptions<ForgotPasswordMutation, ForgotPasswordMutationVariables>;
+export type ForgotPasswordMutationOptions = ApolloReactCommon.MutationHookOptions<ForgotPasswordMutation, ForgotPasswordMutationVariables>;
 export const ResetPasswordDocument = gql`
     mutation ResetPassword($token: String!, $newPassword: String!) {
   resetPassword(input: {token: $token, newPassword: $newPassword})
 }
     `;
-export type ResetPasswordMutationFn = ApolloReactCommon.MutationFunction<ResetPasswordMutation, ResetPasswordMutationVariables>;
+export type ResetPasswordMutationFn = ApolloReactCommon.MutationTuple<ResetPasswordMutation, ResetPasswordMutationVariables>[0];
 export function useResetPasswordMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ResetPasswordMutation, ResetPasswordMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ResetPasswordMutation, ResetPasswordMutationVariables>(ResetPasswordDocument, options);
       }
 export type ResetPasswordMutationHookResult = ReturnType<typeof useResetPasswordMutation>;
 export type ResetPasswordMutationResult = ApolloReactCommon.MutationResult<ResetPasswordMutation>;
-export type ResetPasswordMutationOptions = ApolloReactCommon.BaseMutationOptions<ResetPasswordMutation, ResetPasswordMutationVariables>;
+export type ResetPasswordMutationOptions = ApolloReactCommon.MutationHookOptions<ResetPasswordMutation, ResetPasswordMutationVariables>;
 export const ChangePasswordDocument = gql`
     mutation ChangePassword($currentPassword: String!, $newPassword: String!) {
   changePassword(
@@ -3531,14 +3531,14 @@ export const ChangePasswordDocument = gql`
   )
 }
     `;
-export type ChangePasswordMutationFn = ApolloReactCommon.MutationFunction<ChangePasswordMutation, ChangePasswordMutationVariables>;
+export type ChangePasswordMutationFn = ApolloReactCommon.MutationTuple<ChangePasswordMutation, ChangePasswordMutationVariables>[0];
 export function useChangePasswordMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ChangePasswordMutation, ChangePasswordMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ChangePasswordMutation, ChangePasswordMutationVariables>(ChangePasswordDocument, options);
       }
 export type ChangePasswordMutationHookResult = ReturnType<typeof useChangePasswordMutation>;
 export type ChangePasswordMutationResult = ApolloReactCommon.MutationResult<ChangePasswordMutation>;
-export type ChangePasswordMutationOptions = ApolloReactCommon.BaseMutationOptions<ChangePasswordMutation, ChangePasswordMutationVariables>;
+export type ChangePasswordMutationOptions = ApolloReactCommon.MutationHookOptions<ChangePasswordMutation, ChangePasswordMutationVariables>;
 export const UpdateProfileDocument = gql`
     mutation UpdateProfile($updateProfileInput: UpdateProfileInput!) {
   updateProfile(updateProfileInput: $updateProfileInput) {
@@ -3552,14 +3552,14 @@ export const UpdateProfileDocument = gql`
   }
 }
     `;
-export type UpdateProfileMutationFn = ApolloReactCommon.MutationFunction<UpdateProfileMutation, UpdateProfileMutationVariables>;
+export type UpdateProfileMutationFn = ApolloReactCommon.MutationTuple<UpdateProfileMutation, UpdateProfileMutationVariables>[0];
 export function useUpdateProfileMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateProfileMutation, UpdateProfileMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UpdateProfileMutation, UpdateProfileMutationVariables>(UpdateProfileDocument, options);
       }
 export type UpdateProfileMutationHookResult = ReturnType<typeof useUpdateProfileMutation>;
 export type UpdateProfileMutationResult = ApolloReactCommon.MutationResult<UpdateProfileMutation>;
-export type UpdateProfileMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateProfileMutation, UpdateProfileMutationVariables>;
+export type UpdateProfileMutationOptions = ApolloReactCommon.MutationHookOptions<UpdateProfileMutation, UpdateProfileMutationVariables>;
 export const UpdateUsernameDocument = gql`
     mutation UpdateUsername($username: String!) {
   updateUsername(username: $username) {
@@ -3577,14 +3577,14 @@ export const UpdateUsernameDocument = gql`
   }
 }
     `;
-export type UpdateUsernameMutationFn = ApolloReactCommon.MutationFunction<UpdateUsernameMutation, UpdateUsernameMutationVariables>;
+export type UpdateUsernameMutationFn = ApolloReactCommon.MutationTuple<UpdateUsernameMutation, UpdateUsernameMutationVariables>[0];
 export function useUpdateUsernameMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateUsernameMutation, UpdateUsernameMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UpdateUsernameMutation, UpdateUsernameMutationVariables>(UpdateUsernameDocument, options);
       }
 export type UpdateUsernameMutationHookResult = ReturnType<typeof useUpdateUsernameMutation>;
 export type UpdateUsernameMutationResult = ApolloReactCommon.MutationResult<UpdateUsernameMutation>;
-export type UpdateUsernameMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateUsernameMutation, UpdateUsernameMutationVariables>;
+export type UpdateUsernameMutationOptions = ApolloReactCommon.MutationHookOptions<UpdateUsernameMutation, UpdateUsernameMutationVariables>;
 export const RefreshTokenDocument = gql`
     mutation RefreshToken {
   refreshToken {
@@ -3612,14 +3612,14 @@ export const RefreshTokenDocument = gql`
   }
 }
     `;
-export type RefreshTokenMutationFn = ApolloReactCommon.MutationFunction<RefreshTokenMutation, RefreshTokenMutationVariables>;
+export type RefreshTokenMutationFn = ApolloReactCommon.MutationTuple<RefreshTokenMutation, RefreshTokenMutationVariables>[0];
 export function useRefreshTokenMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RefreshTokenMutation, RefreshTokenMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<RefreshTokenMutation, RefreshTokenMutationVariables>(RefreshTokenDocument, options);
       }
 export type RefreshTokenMutationHookResult = ReturnType<typeof useRefreshTokenMutation>;
 export type RefreshTokenMutationResult = ApolloReactCommon.MutationResult<RefreshTokenMutation>;
-export type RefreshTokenMutationOptions = ApolloReactCommon.BaseMutationOptions<RefreshTokenMutation, RefreshTokenMutationVariables>;
+export type RefreshTokenMutationOptions = ApolloReactCommon.MutationHookOptions<RefreshTokenMutation, RefreshTokenMutationVariables>;
 export const GoogleLoginDocument = gql`
     mutation GoogleLogin($googleLoginInput: GoogleLoginInput!) {
   googleLogin(googleLoginInput: $googleLoginInput) {
@@ -3648,14 +3648,14 @@ export const GoogleLoginDocument = gql`
   }
 }
     `;
-export type GoogleLoginMutationFn = ApolloReactCommon.MutationFunction<GoogleLoginMutation, GoogleLoginMutationVariables>;
+export type GoogleLoginMutationFn = ApolloReactCommon.MutationTuple<GoogleLoginMutation, GoogleLoginMutationVariables>[0];
 export function useGoogleLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<GoogleLoginMutation, GoogleLoginMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<GoogleLoginMutation, GoogleLoginMutationVariables>(GoogleLoginDocument, options);
       }
 export type GoogleLoginMutationHookResult = ReturnType<typeof useGoogleLoginMutation>;
 export type GoogleLoginMutationResult = ApolloReactCommon.MutationResult<GoogleLoginMutation>;
-export type GoogleLoginMutationOptions = ApolloReactCommon.BaseMutationOptions<GoogleLoginMutation, GoogleLoginMutationVariables>;
+export type GoogleLoginMutationOptions = ApolloReactCommon.MutationHookOptions<GoogleLoginMutation, GoogleLoginMutationVariables>;
 export const FacebookLoginDocument = gql`
     mutation FacebookLogin($facebookLoginInput: FacebookLoginInput!) {
   facebookLogin(facebookLoginInput: $facebookLoginInput) {
@@ -3684,14 +3684,14 @@ export const FacebookLoginDocument = gql`
   }
 }
     `;
-export type FacebookLoginMutationFn = ApolloReactCommon.MutationFunction<FacebookLoginMutation, FacebookLoginMutationVariables>;
+export type FacebookLoginMutationFn = ApolloReactCommon.MutationTuple<FacebookLoginMutation, FacebookLoginMutationVariables>[0];
 export function useFacebookLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<FacebookLoginMutation, FacebookLoginMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<FacebookLoginMutation, FacebookLoginMutationVariables>(FacebookLoginDocument, options);
       }
 export type FacebookLoginMutationHookResult = ReturnType<typeof useFacebookLoginMutation>;
 export type FacebookLoginMutationResult = ApolloReactCommon.MutationResult<FacebookLoginMutation>;
-export type FacebookLoginMutationOptions = ApolloReactCommon.BaseMutationOptions<FacebookLoginMutation, FacebookLoginMutationVariables>;
+export type FacebookLoginMutationOptions = ApolloReactCommon.MutationHookOptions<FacebookLoginMutation, FacebookLoginMutationVariables>;
 export const ValidateResetTokenDocument = gql`
     query ValidateResetToken($token: String!) {
   validateResetToken(token: $token)
@@ -3755,27 +3755,27 @@ export const VerifyEmailDocument = gql`
   }
 }
     `;
-export type VerifyEmailMutationFn = ApolloReactCommon.MutationFunction<VerifyEmailMutation, VerifyEmailMutationVariables>;
+export type VerifyEmailMutationFn = ApolloReactCommon.MutationTuple<VerifyEmailMutation, VerifyEmailMutationVariables>[0];
 export function useVerifyEmailMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<VerifyEmailMutation, VerifyEmailMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<VerifyEmailMutation, VerifyEmailMutationVariables>(VerifyEmailDocument, options);
       }
 export type VerifyEmailMutationHookResult = ReturnType<typeof useVerifyEmailMutation>;
 export type VerifyEmailMutationResult = ApolloReactCommon.MutationResult<VerifyEmailMutation>;
-export type VerifyEmailMutationOptions = ApolloReactCommon.BaseMutationOptions<VerifyEmailMutation, VerifyEmailMutationVariables>;
+export type VerifyEmailMutationOptions = ApolloReactCommon.MutationHookOptions<VerifyEmailMutation, VerifyEmailMutationVariables>;
 export const ResendVerificationEmailDocument = gql`
     mutation ResendVerificationEmail($email: String!) {
   resendVerificationEmail(email: $email)
 }
     `;
-export type ResendVerificationEmailMutationFn = ApolloReactCommon.MutationFunction<ResendVerificationEmailMutation, ResendVerificationEmailMutationVariables>;
+export type ResendVerificationEmailMutationFn = ApolloReactCommon.MutationTuple<ResendVerificationEmailMutation, ResendVerificationEmailMutationVariables>[0];
 export function useResendVerificationEmailMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ResendVerificationEmailMutation, ResendVerificationEmailMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<ResendVerificationEmailMutation, ResendVerificationEmailMutationVariables>(ResendVerificationEmailDocument, options);
       }
 export type ResendVerificationEmailMutationHookResult = ReturnType<typeof useResendVerificationEmailMutation>;
 export type ResendVerificationEmailMutationResult = ApolloReactCommon.MutationResult<ResendVerificationEmailMutation>;
-export type ResendVerificationEmailMutationOptions = ApolloReactCommon.BaseMutationOptions<ResendVerificationEmailMutation, ResendVerificationEmailMutationVariables>;
+export type ResendVerificationEmailMutationOptions = ApolloReactCommon.MutationHookOptions<ResendVerificationEmailMutation, ResendVerificationEmailMutationVariables>;
 export const ComparePropertiesDocument = gql`
     query CompareProperties($input: ComparePropertiesInput!) {
   compareProperties(input: $input) {
@@ -4250,14 +4250,14 @@ export const CreatePaymentDocument = gql`
   }
 }
     `;
-export type CreatePaymentMutationFn = ApolloReactCommon.MutationFunction<CreatePaymentMutation, CreatePaymentMutationVariables>;
+export type CreatePaymentMutationFn = ApolloReactCommon.MutationTuple<CreatePaymentMutation, CreatePaymentMutationVariables>[0];
 export function useCreatePaymentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreatePaymentMutation, CreatePaymentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<CreatePaymentMutation, CreatePaymentMutationVariables>(CreatePaymentDocument, options);
       }
 export type CreatePaymentMutationHookResult = ReturnType<typeof useCreatePaymentMutation>;
 export type CreatePaymentMutationResult = ApolloReactCommon.MutationResult<CreatePaymentMutation>;
-export type CreatePaymentMutationOptions = ApolloReactCommon.BaseMutationOptions<CreatePaymentMutation, CreatePaymentMutationVariables>;
+export type CreatePaymentMutationOptions = ApolloReactCommon.MutationHookOptions<CreatePaymentMutation, CreatePaymentMutationVariables>;
 export const CancelPaymentDocument = gql`
     mutation CancelPayment($paymentId: String!) {
   cancelPayment(paymentId: $paymentId) {
@@ -4266,14 +4266,14 @@ export const CancelPaymentDocument = gql`
   }
 }
     `;
-export type CancelPaymentMutationFn = ApolloReactCommon.MutationFunction<CancelPaymentMutation, CancelPaymentMutationVariables>;
+export type CancelPaymentMutationFn = ApolloReactCommon.MutationTuple<CancelPaymentMutation, CancelPaymentMutationVariables>[0];
 export function useCancelPaymentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CancelPaymentMutation, CancelPaymentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<CancelPaymentMutation, CancelPaymentMutationVariables>(CancelPaymentDocument, options);
       }
 export type CancelPaymentMutationHookResult = ReturnType<typeof useCancelPaymentMutation>;
 export type CancelPaymentMutationResult = ApolloReactCommon.MutationResult<CancelPaymentMutation>;
-export type CancelPaymentMutationOptions = ApolloReactCommon.BaseMutationOptions<CancelPaymentMutation, CancelPaymentMutationVariables>;
+export type CancelPaymentMutationOptions = ApolloReactCommon.MutationHookOptions<CancelPaymentMutation, CancelPaymentMutationVariables>;
 export const UploadReceiptDocument = gql`
     mutation UploadReceipt($input: UploadReceiptInput!) {
   uploadReceipt(input: $input) {
@@ -4284,14 +4284,14 @@ export const UploadReceiptDocument = gql`
   }
 }
     `;
-export type UploadReceiptMutationFn = ApolloReactCommon.MutationFunction<UploadReceiptMutation, UploadReceiptMutationVariables>;
+export type UploadReceiptMutationFn = ApolloReactCommon.MutationTuple<UploadReceiptMutation, UploadReceiptMutationVariables>[0];
 export function useUploadReceiptMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UploadReceiptMutation, UploadReceiptMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<UploadReceiptMutation, UploadReceiptMutationVariables>(UploadReceiptDocument, options);
       }
 export type UploadReceiptMutationHookResult = ReturnType<typeof useUploadReceiptMutation>;
 export type UploadReceiptMutationResult = ApolloReactCommon.MutationResult<UploadReceiptMutation>;
-export type UploadReceiptMutationOptions = ApolloReactCommon.BaseMutationOptions<UploadReceiptMutation, UploadReceiptMutationVariables>;
+export type UploadReceiptMutationOptions = ApolloReactCommon.MutationHookOptions<UploadReceiptMutation, UploadReceiptMutationVariables>;
 export const PropertiesDocument = gql`
     query Properties($page: Int, $limit: Int) {
   properties(page: $page, limit: $limit) {
@@ -4521,14 +4521,14 @@ export const CreatePropertyDocument = gql`
   }
 }
     `;
-export type CreatePropertyMutationFn = ApolloReactCommon.MutationFunction<CreatePropertyMutation, CreatePropertyMutationVariables>;
+export type CreatePropertyMutationFn = ApolloReactCommon.MutationTuple<CreatePropertyMutation, CreatePropertyMutationVariables>[0];
 export function useCreatePropertyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreatePropertyMutation, CreatePropertyMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
         return ApolloReactHooks.useMutation<CreatePropertyMutation, CreatePropertyMutationVariables>(CreatePropertyDocument, options);
       }
 export type CreatePropertyMutationHookResult = ReturnType<typeof useCreatePropertyMutation>;
 export type CreatePropertyMutationResult = ApolloReactCommon.MutationResult<CreatePropertyMutation>;
-export type CreatePropertyMutationOptions = ApolloReactCommon.BaseMutationOptions<CreatePropertyMutation, CreatePropertyMutationVariables>;
+export type CreatePropertyMutationOptions = ApolloReactCommon.MutationHookOptions<CreatePropertyMutation, CreatePropertyMutationVariables>;
 export const MyPropertiesDocument = gql`
     query MyProperties($page: Int, $limit: Int) {
   myProperties(page: $page, limit: $limit) {

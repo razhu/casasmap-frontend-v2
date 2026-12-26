@@ -40,7 +40,7 @@ export default function AdminDashboardPage() {
     useAdminPaymentsQuery();
 
   const users = usersData?.users || [];
-  const properties = propertiesData?.properties?.data || [];
+  const properties = propertiesData?.adminProperties?.data || [];
   const payments = paymentsData?.allPayments || [];
 
   // Calculate stats
